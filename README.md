@@ -1,6 +1,6 @@
 # create-ez_svelte
 
-A [Bun `create` template](https://bun.com/docs/runtime/templating/create) that scaffolds a **SvelteKit + Svelte 5** app with the [Bun SvelteKit guide](https://bun.com/docs/guides/ecosystem/sveltekit), [`svelte-adapter-bun`](https://github.com/gornostay25/svelte-adapter-bun), Storybook, ESLint, Prettier, and Husky pre-commit formatting.
+A [Bun `create` template](https://bun.com/docs/runtime/templating/create) that scaffolds a **SvelteKit + Svelte 5** app with the [Bun SvelteKit guide](https://bun.com/docs/guides/ecosystem/sveltekit), [`svelte-adapter-bun`](https://github.com/gornostay25/svelte-adapter-bun), Storybook, Svelte Check, ESLint, Prettier, and Husky pre-commit formatting.
 
 ## What it does
 
@@ -18,6 +18,7 @@ The generated app includes:
 - **Vitest** unit tests for TypeScript app utilities
 - **Tailwind CSS v4** with the [Vite plugin](https://svelte.dev/docs/cli/tailwind) (`@tailwindcss/vite`)
 - **clsx** + **tailwind-merge** with a `cn()` helper in `src/lib/utils.ts`
+- **Svelte Check** via [`sv check`](https://svelte.dev/docs/cli/sv-check) for Svelte, CSS, accessibility, and TypeScript diagnostics
 - **ESLint** with [eslint-plugin-svelte](https://github.com/sveltejs/eslint-plugin-svelte)
 - **Prettier** with [prettier-plugin-svelte](https://github.com/sveltejs/prettier-plugin-svelte) and [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) (class sorting)
 - **Husky** + **lint-staged** — Prettier runs on staged files before each commit (commits are not blocked by ESLint)
@@ -39,6 +40,7 @@ bun run dev
 Run generated-app tests with:
 
 ```bash
+bun run check
 bun run test:unit
 bun run test:browsers
 bun run test:storybook

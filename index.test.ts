@@ -90,6 +90,20 @@ describe("initializeProject", () => {
     expect(existsSync(TEMPLATE_DIR)).toBe(true);
     expect(existsSync(join(TEMPLATE_DIR, "package.json"))).toBe(true);
   });
+
+  test("template package exposes Svelte Check scripts", async () => {
+    const pkg = JSON.parse(
+      await readFile(join(TEMPLATE_DIR, "package.json"), "utf8"),
+    ) as {
+      devDependencies: Record<string, string>;
+      scripts: Record<string, string>;
+    };
+
+    expect(pkg.devDependencies.sv).toBeDefined();
+    expect(pkg.devDependencies["svelte-check"]).toBeDefined();
+    expect(pkg.scripts.check).toContain("sv check");
+    expect(pkg.scripts["check:ci"]).toContain("--fail-on-warnings");
+  });
 });
 
 describe("copyTemplate", () => {

@@ -12,6 +12,7 @@ create_my_app:
 test_my_app: create_my_app
   bun install --linker isolated
   bun format:ci
+  bun check:ci
   bun lint:ci
   bun run test:browsers
   bun run test:ci
