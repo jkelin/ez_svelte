@@ -4,20 +4,24 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n sveltekit,storybook -c cyan,magenta \"bun run dev:sveltekit\" \"bun run dev:storybook\"",
-    "dev:sveltekit": "vite dev",
-    "dev:storybook": "storybook dev --no-open",
+    "dev": "concurrently -k -n sveltekit,storybook -c cyan,magenta \"bun run sveltekit\" \"bun run storybook\"",
+    "sveltekit": "vite dev",
+    "storybook": "storybook dev --no-open --port 6006",
     "build": "vite build",
     "build:storybook": "storybook build",
     "preview": "vite preview",
-    "storybook": "bun run dev:storybook",
+    "test": "vitest",
+    "test:ci": "vitest run",
+    "test:unit": "vitest run --project=unit",
+    "test:storybook": "vitest run --project=storybook",
+    "test:browsers": "playwright install chromium",
     "check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
     "lint": "svelte-kit sync && eslint . --fix --cache",
     "lint:ci": "svelte-kit sync && eslint .",
     "format": "prettier --write .",
     "format:ci": "prettier --check .",
-    "prepare": "svelte-kit sync && husky"
+    "prepare": "svelte-kit sync && husky && bun test:browsers"
   },
   "lint-staged": {
     "*.{js,svelte,css,html,md,json}": "prettier --write"
@@ -26,10 +30,12 @@
     "@eslint/js": "^10.0.1",
     "@storybook/addon-docs": "^10.4.0",
     "@storybook/addon-svelte-csf": "^5.1.2",
+    "@storybook/addon-vitest": "^10.4.0",
     "@storybook/sveltekit": "^10.4.0",
     "@sveltejs/kit": "^2.57.0",
     "@sveltejs/vite-plugin-svelte": "^7.1.2",
     "@tailwindcss/vite": "^4.3.0",
+    "@vitest/browser-playwright": "^4.1.6",
     "clsx": "^2.1.1",
     "concurrently": "^9.2.1",
     "eslint": "^10.4.0",
@@ -38,6 +44,7 @@
     "globals": "^17.6.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.5",
+    "playwright": "^1.60.0",
     "prettier": "^3.8.3",
     "prettier-plugin-svelte": "^3.5.2",
     "prettier-plugin-tailwindcss": "^0.8.0",
@@ -48,6 +55,7 @@
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.2",
-    "vite": "^8.0.12"
+    "vite": "^8.0.12",
+    "vitest": "^4.1.6"
   }
 }

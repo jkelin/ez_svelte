@@ -13,6 +13,8 @@ test_my_app: create_my_app
   bun install --linker isolated
   bun format:ci
   bun lint:ci
+  bun run test:browsers
+  bun run test
   bun run build
   bun run build:storybook
 

@@ -65,6 +65,7 @@ describe("initializeProject", () => {
     );
     expect(existsSync(join(projectDir, "src", "app.html"))).toBe(true);
     expect(existsSync(join(projectDir, ".storybook", "main.js"))).toBe(true);
+    expect(existsSync(join(projectDir, "vitest.config.js"))).toBe(true);
     expect(existsSync(join(projectDir, "vite.config.js"))).toBe(true);
 
     const pkg = JSON.parse(
@@ -214,6 +215,9 @@ describe("bun create integration", () => {
     );
     expect(existsSync(join(projectDir, "svelte.config.js"))).toBe(true);
     expect(existsSync(join(projectDir, "src", "lib", "Counter.stories.svelte"))).toBe(
+      true,
+    );
+    expect(existsSync(join(projectDir, "src", "lib", "utils.test.js"))).toBe(
       true,
     );
 
