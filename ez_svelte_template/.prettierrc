@@ -1,4 +1,6 @@
 {
-  "plugins": ["prettier-plugin-svelte"],
+  "plugins": ["prettier-plugin-svelte", "prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./src/app.css",
+  "tailwindFunctions": ["clsx", "cn", "twMerge"],
   "overrides": [{ "files": "*.svelte", "options": { "parser": "svelte" } }]
 }

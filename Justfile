@@ -14,3 +14,8 @@ test_my_app: create_my_app
   bun format:ci
   bun lint:ci
   bun run build
+
+[working-directory: "my-app"]
+run_my_app: create_my_app
+  bun install
+  bun dev

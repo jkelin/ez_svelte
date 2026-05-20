@@ -1,0 +1,12 @@
+- Tailwind skills
+- Svelte skills
+- Vite skills
+- Bun skills
+- Storybook
+- Shadcn/ui
+- Shadcn skills
+- Icons and skills
+- Tests
+- Storybook testing
+- Browser testing
+- Docker
