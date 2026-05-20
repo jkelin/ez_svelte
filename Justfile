@@ -1,7 +1,7 @@
 default: test test_my_app
 
 test:
-  bun test
+  bun test index.test.ts
 
 create_my_app:
   rm -rf my-app
@@ -14,11 +14,12 @@ test_my_app: create_my_app
   bun format:ci
   bun lint:ci
   bun run test:browsers
-  bun run test
+  bun run test:ci
+  bun run test:coverage
   bun run build
   bun run build:storybook
 
 [working-directory: "my-app"]
 dev: create_my_app
-  bun install
+  bun install --linker isolated
   bun dev

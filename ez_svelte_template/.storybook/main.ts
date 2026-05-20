@@ -1,7 +1,9 @@
-/** @type {import("@storybook/sveltekit").StorybookConfig} */
-const config = {
-  stories: ["../src/**/*.stories.@(js|svelte)"],
+import type { StorybookConfig } from "@storybook/sveltekit";
+
+const config: StorybookConfig = {
+  stories: ["../src/**/*.stories.@(ts|svelte)"],
   addons: [
+    "@storybook/addon-a11y",
     "@storybook/addon-docs",
     "@storybook/addon-svelte-csf",
     "@storybook/addon-vitest",

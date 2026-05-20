@@ -10,6 +10,8 @@
   });
 </script>
 
+<Story name="Default" />
+
 <Story
   name="Shows the initial count"
   play={async ({ canvas }) => {

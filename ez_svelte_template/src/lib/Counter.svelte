@@ -1,5 +1,5 @@
-<script>
-  import { cn } from "./utils.js";
+<script lang="ts">
+  import { cn } from "./utils";
 
   let count = $state(0);
 </script>

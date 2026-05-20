@@ -14,6 +14,7 @@ node_modules
 build
 .output
 storybook-static
+coverage
 
 # Vite cache
 vite.config.js.timestamp-*

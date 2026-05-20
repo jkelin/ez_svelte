@@ -1,8 +1,8 @@
-<script>
+<script lang="ts">
   import svelteLogo from "../assets/svelte.svg";
   import viteLogo from "../assets/vite.svg";
   import Counter from "../lib/Counter.svelte";
-  import { cn } from "../lib/utils.js";
+  import { cn } from "../lib/utils";
 </script>
 
 <div

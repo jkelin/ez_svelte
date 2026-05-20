@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { defineConfig, mergeConfig } from "vitest/config";
 
-import viteConfig from "./vite.config.js";
+import viteConfig from "./vite.config";
 
 const currentDir = dirname(fileURLToPath(import.meta.url));
 
@@ -12,12 +12,19 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
+      coverage: {
+        provider: "v8",
+        reporter: ["text", "html"],
+        reportsDirectory: "coverage",
+        include: ["src/**/*.{svelte,ts}"],
+        exclude: ["src/**/*.stories.svelte", "src/**/*.test.ts"],
+      },
       projects: [
         {
           extends: true,
           test: {
             name: "unit",
-            include: ["src/**/*.test.js"],
+            include: ["src/**/*.test.ts"],
             environment: "node",
           },
         },
@@ -26,7 +33,7 @@ export default mergeConfig(
           plugins: [
             storybookTest({
               configDir: join(currentDir, ".storybook"),
-              storybookScript: "bun run dev:storybook",
+              storybookScript: "bun run storybook",
             }),
           ],
           test: {

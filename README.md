@@ -14,10 +14,10 @@ The generated app includes:
 
 - **SvelteKit**, **Svelte 5**, and **Vite**
 - **Bun production adapter** via `svelte-adapter-bun`
-- **Storybook for SvelteKit** with Vitest-powered interaction tests
-- **Vitest** unit tests for app utilities
+- **Storybook for SvelteKit** with Vitest-powered interaction, accessibility, and coverage tests
+- **Vitest** unit tests for TypeScript app utilities
 - **Tailwind CSS v4** with the [Vite plugin](https://svelte.dev/docs/cli/tailwind) (`@tailwindcss/vite`)
-- **clsx** + **tailwind-merge** with a `cn()` helper in `src/lib/utils.js`
+- **clsx** + **tailwind-merge** with a `cn()` helper in `src/lib/utils.ts`
 - **ESLint** with [eslint-plugin-svelte](https://github.com/sveltejs/eslint-plugin-svelte)
 - **Prettier** with [prettier-plugin-svelte](https://github.com/sveltejs/prettier-plugin-svelte) and [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) (class sorting)
 - **Husky** + **lint-staged** — Prettier runs on staged files before each commit (commits are not blocked by ESLint)
@@ -42,6 +42,7 @@ Run generated-app tests with:
 bun run test:unit
 bun run test:browsers
 bun run test:storybook
+bun run test:coverage
 ```
 
 ### Local development (this repo)

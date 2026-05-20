@@ -1,14 +1,14 @@
 import { describe, expect, test } from "vitest";
 
-import { cn } from "./utils.js";
+import { cn } from "./utils";
 
 describe("cn", () => {
   test("combines truthy classes", () => {
-    const isHidden = "visible" === "hidden";
+    const isHidden = (value: string) => value === "hidden";
 
-    expect(cn("text-sm", isHidden && "hidden", ["font-medium"])).toBe(
-      "text-sm font-medium",
-    );
+    expect(
+      cn("text-sm", isHidden("visible") && "hidden", ["font-medium"]),
+    ).toBe("text-sm font-medium");
   });
 
   test("resolves conflicting Tailwind utilities", () => {

@@ -1,8 +1,9 @@
-<script>
+<script lang="ts">
   import { resolve } from "$app/paths";
+  import type { Snippet } from "svelte";
   import "../app.css";
 
-  let { children } = $props();
+  let { children }: { children: Snippet } = $props();
 </script>
 
 <div

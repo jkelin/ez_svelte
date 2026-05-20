@@ -11,6 +11,7 @@ const SKIP_DIR_NAMES = new Set([
   ".svelte-kit",
   "build",
   "dist",
+  "coverage",
   "storybook-static",
 ]);
 
