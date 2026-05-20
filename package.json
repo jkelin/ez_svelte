@@ -1,0 +1,23 @@
+{
+  "name": "create-ez_svelte",
+  "version": "0.0.0",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "create-ez_svelte": "./index.ts"
+  },
+  "files": [
+    "index.ts",
+    "ez_svelte_template"
+  ],
+  "scripts": {
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
