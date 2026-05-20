@@ -114,6 +114,7 @@ export function printNextSteps(folder: string): void {
   console.log(`\nCreated project in ${folder}\n`);
   console.log("Next steps:");
   console.log(`  cd ${folder}`);
+  console.log("  git init");
   console.log("  bun install");
   console.log("  bun run dev");
 }
