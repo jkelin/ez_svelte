@@ -24,3 +24,12 @@ test_my_app: create_my_app
 dev: create_my_app
   bun install --linker isolated
   bun dev
+
+[working-directory: "ez_svelte_template"]
+template_dev:
+  bun install --linker isolated
+  bun dev
+
+[working-directory: "ez_svelte_template"]
+update_skills:
+  bunx .agents/skills/update-skills/scripts/update_skills.ts

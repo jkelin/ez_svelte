@@ -10,6 +10,7 @@ export default defineConfig(
     ignores: [
       "build/",
       "coverage/",
+      ".agents/",
       ".svelte-kit/",
       "node_modules/",
       "storybook-static/",

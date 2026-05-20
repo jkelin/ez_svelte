@@ -4,6 +4,7 @@ build
 storybook-static
 coverage
 .svelte-kit
+.agents
 package-lock.json
 pnpm-lock.yaml
 yarn.lock

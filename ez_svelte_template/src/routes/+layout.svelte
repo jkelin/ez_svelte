@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
+  import { Toaster } from "$lib/components/ui/sonner/index.js";
   import type { Snippet } from "svelte";
   import "../app.css";
 
@@ -38,4 +39,5 @@
   </header>
 
   {@render children()}
+  <Toaster richColors />
 </div>
