@@ -8,8 +8,16 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
-dist-ssr
+
+# SvelteKit output
+.svelte-kit
+build
+.output
+
+# Vite cache
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
 *.local
 
 # Editor directories and files

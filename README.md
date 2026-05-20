@@ -1,6 +1,6 @@
 # create-ez_svelte
 
-A [Bun `create` template](https://bun.com/docs/runtime/templating/create) that scaffolds a **Svelte 5 + Vite** app with ESLint, Prettier, and Husky pre-commit formatting.
+A [Bun `create` template](https://bun.com/docs/runtime/templating/create) that scaffolds a **SvelteKit + Svelte 5** app with the [Bun SvelteKit guide](https://bun.com/docs/guides/ecosystem/sveltekit), [`svelte-adapter-bun`](https://github.com/gornostay25/svelte-adapter-bun), ESLint, Prettier, and Husky pre-commit formatting.
 
 ## What it does
 
@@ -12,7 +12,8 @@ Running `bun create ez_svelte <folder>`:
 
 The generated app includes:
 
-- **Svelte 5** and **Vite**
+- **SvelteKit**, **Svelte 5**, and **Vite**
+- **Bun production adapter** via `svelte-adapter-bun`
 - **Tailwind CSS v4** with the [Vite plugin](https://svelte.dev/docs/cli/tailwind) (`@tailwindcss/vite`)
 - **clsx** + **tailwind-merge** with a `cn()` helper in `src/lib/utils.js`
 - **ESLint** with [eslint-plugin-svelte](https://github.com/sveltejs/eslint-plugin-svelte)
@@ -52,7 +53,7 @@ bun run index.ts my-app
 | Command | Description |
 |---------|-------------|
 | `bun test` | Unit and integration tests for the create CLI |
-| `just` | Full check: tests, scaffold `my-app`, then format/lint/build in the generated app |
+| `just` | Full check: tests, scaffold `my-app`, then install/format/lint/build the generated SvelteKit app |
 
 The [`justfile`](justfile) default recipe runs `bun test`, then `bun create ez_svelte my-app`, then CI-style checks in `my-app`.
 

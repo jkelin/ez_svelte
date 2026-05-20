@@ -4,20 +4,23 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint . --fix --cache",
-    "lint:ci": "eslint .",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
+    "lint": "svelte-kit sync && eslint . --fix --cache",
+    "lint:ci": "svelte-kit sync && eslint .",
     "format": "prettier --write .",
     "format:ci": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "svelte-kit sync && husky"
   },
   "lint-staged": {
     "*.{js,svelte,css,html,md,json}": "prettier --write"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@sveltejs/kit": "^2.57.0",
     "@sveltejs/vite-plugin-svelte": "^7.1.2",
     "@tailwindcss/vite": "^4.3.0",
     "clsx": "^2.1.1",
@@ -31,8 +34,11 @@
     "prettier-plugin-svelte": "^3.5.2",
     "prettier-plugin-tailwindcss": "^0.8.0",
     "svelte": "^5.55.5",
+    "svelte-adapter-bun": "^1.0.0",
+    "svelte-check": "^4.4.6",
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.0",
+    "typescript": "^6.0.2",
     "vite": "^8.0.12"
   }
 }

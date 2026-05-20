@@ -1,10 +1,11 @@
 import { afterEach, beforeAll, describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
+  copyTemplate,
   derivePackageName,
   initializeProject,
   parseFolderArg,
@@ -59,7 +60,10 @@ describe("initializeProject", () => {
     const destination = await initializeProject(projectDir);
 
     expect(destination).toBe(projectDir);
-    expect(existsSync(join(projectDir, "src", "App.svelte"))).toBe(true);
+    expect(existsSync(join(projectDir, "src", "routes", "+page.svelte"))).toBe(
+      true,
+    );
+    expect(existsSync(join(projectDir, "src", "app.html"))).toBe(true);
     expect(existsSync(join(projectDir, "vite.config.js"))).toBe(true);
 
     const pkg = JSON.parse(
@@ -83,6 +87,30 @@ describe("initializeProject", () => {
   test("template directory is present in the package", () => {
     expect(existsSync(TEMPLATE_DIR)).toBe(true);
     expect(existsSync(join(TEMPLATE_DIR, "package.json"))).toBe(true);
+  });
+});
+
+describe("copyTemplate", () => {
+  test("skips dependency and generated output directories", async () => {
+    const parent = await makeTempParent("ez-svelte-copy-");
+    const source = join(parent, "source");
+    const destination = join(parent, "destination");
+
+    await mkdir(join(source, "src"), { recursive: true });
+    await mkdir(join(source, "node_modules", "pkg"), { recursive: true });
+    await mkdir(join(source, ".svelte-kit"), { recursive: true });
+    await mkdir(join(source, "build"), { recursive: true });
+    await mkdir(join(source, "dist"), { recursive: true });
+    await writeFile(join(source, "src", "app.js"), "export {};\n");
+    await writeFile(join(source, "dist", "stale.js"), "export {};\n");
+
+    await copyTemplate(source, destination);
+
+    expect(existsSync(join(destination, "src", "app.js"))).toBe(true);
+    expect(existsSync(join(destination, "node_modules"))).toBe(false);
+    expect(existsSync(join(destination, ".svelte-kit"))).toBe(false);
+    expect(existsSync(join(destination, "build"))).toBe(false);
+    expect(existsSync(join(destination, "dist"))).toBe(false);
   });
 });
 
@@ -178,7 +206,10 @@ describe("bun create integration", () => {
 
     expect(exitCode).toBe(0);
     expect(projectExists).toBe(true);
-    expect(existsSync(join(projectDir, "src", "App.svelte"))).toBe(true);
+    expect(existsSync(join(projectDir, "src", "routes", "+page.svelte"))).toBe(
+      true,
+    );
+    expect(existsSync(join(projectDir, "svelte.config.js"))).toBe(true);
 
     const pkg = JSON.parse(
       await readFile(join(projectDir, "package.json"), "utf8"),

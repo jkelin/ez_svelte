@@ -6,7 +6,7 @@ import { parseArgs } from "node:util";
 /** Directory bundled with this package that contains the Svelte starter template. */
 export const TEMPLATE_DIR = join(import.meta.dir, "ez_svelte_template");
 
-const SKIP_DIR_NAMES = new Set(["node_modules"]);
+const SKIP_DIR_NAMES = new Set(["node_modules", ".svelte-kit", "build", "dist"]);
 
 /**
  * Derives the npm package name from the destination folder path.

@@ -10,12 +10,12 @@ create_my_app:
 
 [working-directory: "my-app"]
 test_my_app: create_my_app
-  bun install
+  bun install --linker isolated
   bun format:ci
   bun lint:ci
   bun run build
 
 [working-directory: "my-app"]
-run_my_app: create_my_app
+dev: create_my_app
   bun install
   bun dev
