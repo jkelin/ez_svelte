@@ -1,6 +1,6 @@
 # create-ez_svelte
 
-A [Bun `create` template](https://bun.com/docs/runtime/templating/create) that scaffolds a **SvelteKit + Svelte 5** app with the [Bun SvelteKit guide](https://bun.com/docs/guides/ecosystem/sveltekit), [`svelte-adapter-bun`](https://github.com/gornostay25/svelte-adapter-bun), ESLint, Prettier, and Husky pre-commit formatting.
+A [Bun `create` template](https://bun.com/docs/runtime/templating/create) that scaffolds a **SvelteKit + Svelte 5** app with the [Bun SvelteKit guide](https://bun.com/docs/guides/ecosystem/sveltekit), [`svelte-adapter-bun`](https://github.com/gornostay25/svelte-adapter-bun), Storybook, ESLint, Prettier, and Husky pre-commit formatting.
 
 ## What it does
 
@@ -14,6 +14,7 @@ The generated app includes:
 
 - **SvelteKit**, **Svelte 5**, and **Vite**
 - **Bun production adapter** via `svelte-adapter-bun`
+- **Storybook for SvelteKit** with a starter `Counter` story
 - **Tailwind CSS v4** with the [Vite plugin](https://svelte.dev/docs/cli/tailwind) (`@tailwindcss/vite`)
 - **clsx** + **tailwind-merge** with a `cn()` helper in `src/lib/utils.js`
 - **ESLint** with [eslint-plugin-svelte](https://github.com/sveltejs/eslint-plugin-svelte)
@@ -31,6 +32,8 @@ git init
 bun install
 bun run dev
 ```
+
+`bun run dev` starts the SvelteKit dev server and Storybook in parallel. Storybook runs on port `6006` without opening a browser.
 
 ### Local development (this repo)
 
@@ -53,7 +56,7 @@ bun run index.ts my-app
 | Command | Description |
 |---------|-------------|
 | `bun test` | Unit and integration tests for the create CLI |
-| `just` | Full check: tests, scaffold `my-app`, then install/format/lint/build the generated SvelteKit app |
+| `just` | Full check: tests, scaffold `my-app`, then install/format/lint/build the generated SvelteKit and Storybook app |
 
 The [`justfile`](justfile) default recipe runs `bun test`, then `bun create ez_svelte my-app`, then CI-style checks in `my-app`.
 

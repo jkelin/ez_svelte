@@ -6,7 +6,13 @@ import { parseArgs } from "node:util";
 /** Directory bundled with this package that contains the Svelte starter template. */
 export const TEMPLATE_DIR = join(import.meta.dir, "ez_svelte_template");
 
-const SKIP_DIR_NAMES = new Set(["node_modules", ".svelte-kit", "build", "dist"]);
+const SKIP_DIR_NAMES = new Set([
+  "node_modules",
+  ".svelte-kit",
+  "build",
+  "dist",
+  "storybook-static",
+]);
 
 /**
  * Derives the npm package name from the destination folder path.
@@ -52,7 +58,7 @@ export async function isDirectoryEmpty(dir: string): Promise<boolean> {
   return entries.length === 0;
 }
 
-/** Recursively copies the template tree, skipping node_modules if present. */
+/** Recursively copies the template tree without dependency or build output. */
 export async function copyTemplate(
   sourceDir: string,
   destinationDir: string,

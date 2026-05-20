@@ -1,6 +1,7 @@
 node_modules
 dist
 build
+storybook-static
 .svelte-kit
 package-lock.json
 pnpm-lock.yaml

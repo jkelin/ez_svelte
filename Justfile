@@ -14,6 +14,7 @@ test_my_app: create_my_app
   bun format:ci
   bun lint:ci
   bun run build
+  bun run build:storybook
 
 [working-directory: "my-app"]
 dev: create_my_app

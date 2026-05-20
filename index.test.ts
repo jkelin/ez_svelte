@@ -64,6 +64,7 @@ describe("initializeProject", () => {
       true,
     );
     expect(existsSync(join(projectDir, "src", "app.html"))).toBe(true);
+    expect(existsSync(join(projectDir, ".storybook", "main.js"))).toBe(true);
     expect(existsSync(join(projectDir, "vite.config.js"))).toBe(true);
 
     const pkg = JSON.parse(
@@ -101,6 +102,7 @@ describe("copyTemplate", () => {
     await mkdir(join(source, ".svelte-kit"), { recursive: true });
     await mkdir(join(source, "build"), { recursive: true });
     await mkdir(join(source, "dist"), { recursive: true });
+    await mkdir(join(source, "storybook-static"), { recursive: true });
     await writeFile(join(source, "src", "app.js"), "export {};\n");
     await writeFile(join(source, "dist", "stale.js"), "export {};\n");
 
@@ -111,6 +113,7 @@ describe("copyTemplate", () => {
     expect(existsSync(join(destination, ".svelte-kit"))).toBe(false);
     expect(existsSync(join(destination, "build"))).toBe(false);
     expect(existsSync(join(destination, "dist"))).toBe(false);
+    expect(existsSync(join(destination, "storybook-static"))).toBe(false);
   });
 });
 
@@ -210,6 +213,9 @@ describe("bun create integration", () => {
       true,
     );
     expect(existsSync(join(projectDir, "svelte.config.js"))).toBe(true);
+    expect(existsSync(join(projectDir, "src", "lib", "Counter.stories.svelte"))).toBe(
+      true,
+    );
 
     const pkg = JSON.parse(
       await readFile(join(projectDir, "package.json"), "utf8"),

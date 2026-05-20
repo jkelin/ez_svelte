@@ -13,6 +13,7 @@ node_modules
 .svelte-kit
 build
 .output
+storybook-static
 
 # Vite cache
 vite.config.js.timestamp-*

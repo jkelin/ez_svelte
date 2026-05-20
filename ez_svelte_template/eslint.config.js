@@ -6,7 +6,7 @@ import svelte from "eslint-plugin-svelte";
 
 export default defineConfig(
   {
-    ignores: ["build/", ".svelte-kit/", "node_modules/"],
+    ignores: ["build/", ".svelte-kit/", "node_modules/", "storybook-static/"],
   },
   js.configs.recommended,
   ...svelte.configs.recommended,
