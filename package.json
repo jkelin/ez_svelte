@@ -1,9 +1,42 @@
 {
   "name": "create-ez_svelte",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Bun create template for SvelteKit + Svelte 5 with Tailwind CSS v4, shadcn-svelte, Storybook, Vitest, and svelte-adapter-bun.",
+  "author": "Jan Kelin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jkelin/ez_svelte.git"
+  },
+  "homepage": "https://github.com/jkelin/ez_svelte#readme",
+  "bugs": {
+    "url": "https://github.com/jkelin/ez_svelte/issues"
+  },
+  "keywords": [
+    "bun",
+    "bun-create",
+    "create-template",
+    "eslint",
+    "husky",
+    "prettier",
+    "scaffold",
+    "shadcn-svelte",
+    "storybook",
+    "svelte",
+    "svelte-adapter-bun",
+    "svelte5",
+    "sveltekit",
+    "tailwindcss",
+    "template",
+    "typescript",
+    "vitest"
+  ],
+  "engines": {
+    "bun": ">=1.2.0"
+  },
+  "engineStrict": true,
   "module": "index.ts",
   "type": "module",
-  "private": true,
+  "private": false,
   "bin": {
     "create-ez_svelte": "./index.ts"
   },
