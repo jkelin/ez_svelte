@@ -1,6 +1,6 @@
 # Dropdown Menu
 
-Displays a menu to the user such as a set of actions or functions triggered by a button.
+Displays a menu to the user  such as a set of actions or functions  triggered by a button.
 
 [Docs](https://bits-ui.com/docs/components/dropdown-menu)
 
@@ -11,7 +11,6 @@ Displays a menu to the user such as a set of actions or functions triggered by a
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>
     {#snippet child({ props })}
@@ -118,7 +117,6 @@ bun x shadcn-svelte@latest add dropdown-menu
   let showActivityBar = $state(false);
   let showPanel = $state(false);
 </script>
-
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>
     {#snippet child({ props })}
@@ -151,7 +149,6 @@ bun x shadcn-svelte@latest add dropdown-menu
   import { Button } from "$lib/components/ui/button/index.js";
   let position = $state("bottom");
 </script>
-
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>
     {#snippet child({ props })}
@@ -197,7 +194,6 @@ This example shows how to open a dialog from a dropdown menu.
   let showNewDialog = $state(false);
   let showShareDialog = $state(false);
 </script>
-
 <DropdownMenu.Root>
   <DropdownMenu.Trigger
     class={buttonVariants({ variant: "outline", size: "icon-sm" })}

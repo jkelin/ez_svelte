@@ -11,7 +11,6 @@ A two-state button that can be either on or off.
   import BookmarkIcon from "@lucide/svelte/icons/bookmark";
   import { Toggle } from "$lib/components/ui/toggle/index.js";
 </script>
-
 <Toggle
   aria-label="Toggle bookmark"
   size="sm"
@@ -58,7 +57,6 @@ bun x shadcn-svelte@latest add toggle
   import BookmarkIcon from "@lucide/svelte/icons/bookmark";
   import { Toggle } from "$lib/components/ui/toggle/index.js";
 </script>
-
 <Toggle
   aria-label="Toggle bookmark"
   size="sm"
@@ -77,7 +75,6 @@ bun x shadcn-svelte@latest add toggle
   import ItalicIcon from "@lucide/svelte/icons/italic";
   import { Toggle } from "$lib/components/ui/toggle/index.js";
 </script>
-
 <Toggle variant="outline" aria-label="Toggle italic">
   <ItalicIcon class="size-4" />
 </Toggle>
@@ -90,7 +87,6 @@ bun x shadcn-svelte@latest add toggle
   import ItalicIcon from "@lucide/svelte/icons/italic";
   import { Toggle } from "$lib/components/ui/toggle/index.js";
 </script>
-
 <Toggle aria-label="Toggle italic">
   <ItalicIcon class="me-2 size-4" />
   Italic
@@ -104,7 +100,6 @@ bun x shadcn-svelte@latest add toggle
   import ItalicIcon from "@lucide/svelte/icons/italic";
   import { Toggle } from "$lib/components/ui/toggle/index.js";
 </script>
-
 <Toggle size="sm" aria-label="Toggle italic">
   <ItalicIcon class="size-4" />
 </Toggle>
@@ -117,7 +112,6 @@ bun x shadcn-svelte@latest add toggle
   import ItalicIcon from "@lucide/svelte/icons/italic";
   import { Toggle } from "$lib/components/ui/toggle/index.js";
 </script>
-
 <Toggle size="lg" aria-label="Toggle italic">
   <ItalicIcon class="size-4" />
 </Toggle>
@@ -130,7 +124,6 @@ bun x shadcn-svelte@latest add toggle
   import UnderlineIcon from "@lucide/svelte/icons/underline";
   import { Toggle } from "$lib/components/ui/toggle/index.js";
 </script>
-
 <Toggle aria-label="Toggle underline" disabled>
   <UnderlineIcon class="size-4" />
 </Toggle>

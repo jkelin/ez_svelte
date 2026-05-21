@@ -9,7 +9,6 @@ Displays a card with header, content, and footer.
   import { Input } from "$lib/components/ui/input/index.js";
   import * as Card from "$lib/components/ui/card/index.js";
 </script>
-
 <Card.Root class="-my-4 w-full max-w-sm">
   <Card.Header>
     <Card.Title>Login to your account</Card.Title>
@@ -95,7 +94,6 @@ bun x shadcn-svelte@latest add card
   import { Input } from "$lib/components/ui/input/index.js";
   import * as Card from "$lib/components/ui/card/index.js";
 </script>
-
 <Card.Root class="-my-4 w-full max-w-sm">
   <Card.Header>
     <Card.Title>Login to your account</Card.Title>

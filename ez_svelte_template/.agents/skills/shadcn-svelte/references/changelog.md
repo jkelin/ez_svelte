@@ -12,7 +12,7 @@ Latest updates and announcements.
 - [Item](https://shadcn-svelte.com/docs/components/item) : Display lists of items, cards, and more.
 - [Empty](https://shadcn-svelte.com/docs/components/empty) : Use this one for empty states.
 
----
+***
 
 ## June 2025
 
@@ -22,7 +22,7 @@ We've completely overhauled the `Calendar` and `RangeCalendar` components to sup
 
 Check out the [Calendar](https://shadcn-svelte.com/docs/components/calendar) docs page and the [Calendar Blocks](https://shadcn-svelte.com/blocks/calendar) page for more.
 
----
+***
 
 ## May 2025
 
@@ -42,7 +42,7 @@ If you're running Svelte v5 and Tailwind v4 you can add them to your project via
 
 We've added support for custom/remote registries - This means you can publish your own components and share them with the community via the `shadcn-svelte` CLI. See the [Registry documentation](https://shadcn-svelte.com/docs/registry) for more information.
 
----
+***
 
 ## March 2024
 
@@ -84,7 +84,7 @@ We now import them directly:
 import Check from "@lucide/svelte/icons/check";
 ```
 
-With deep imports, we're preventing Vite from optimizing the entire icon collections, and instead only optimizing the icons that are actually used in your project. From what we've seen, this has a massive impact on dev server performance. Enjoy!
+With deep imports, we're preventing Vite from optimizing the entire icon collections, and instead only optimizing the icons that are actually used in your project. From what we've seen, this has a massive impact on dev server performance. Enjoy! 
 
 ### Major Forms Update
 
@@ -109,7 +109,6 @@ We've added a new component to the project, [Carousel](https://shadcn-svelte.com
   import * as Card from "$lib/components/ui/card/index.js";
   import * as Carousel from "$lib/components/ui/carousel/index.js";
 </script>
-
 <Carousel.Root class="w-full max-w-xs">
   <Carousel.Content>
     {#each Array(5), i}
@@ -146,52 +145,51 @@ The Drawer is built on top of [vaul-svelte](https://vaul-svelte.com) and is a po
   import { cubicInOut } from "svelte/easing";
   const data = [
     {
-      goal: 400,
+      goal: 400
     },
     {
-      goal: 300,
+      goal: 300
     },
     {
-      goal: 200,
+      goal: 200
     },
     {
-      goal: 300,
+      goal: 300
     },
     {
-      goal: 200,
+      goal: 200
     },
     {
-      goal: 278,
+      goal: 278
     },
     {
-      goal: 189,
+      goal: 189
     },
     {
-      goal: 239,
+      goal: 239
     },
     {
-      goal: 300,
+      goal: 300
     },
     {
-      goal: 200,
+      goal: 200
     },
     {
-      goal: 278,
+      goal: 278
     },
     {
-      goal: 189,
+      goal: 189
     },
     {
-      goal: 349,
-    },
-  ];
+      goal: 349
+    }
+ ];
   let goal = $state(350);
   function handleClick(adjustment: number) {
     goal = Math.max(200, Math.min(400, goal + adjustment));
   }
   let context = $state<ChartContextValue>();
 </script>
-
 <Drawer.Root>
   <Drawer.Trigger class={buttonVariants({ variant: "outline" })}
     >Open Drawer</Drawer.Trigger
@@ -218,7 +216,7 @@ The Drawer is built on top of [vaul-svelte](https://vaul-svelte.com) and is a po
             <div class="text-7xl font-bold tracking-tighter">
               {goal}
             </div>
-            <div class="text-[0.70rem] text-muted-foreground uppercase">
+            <div class="text-muted-foreground text-[0.70rem] uppercase">
               Calories/day
             </div>
           </div>
@@ -257,14 +255,14 @@ The Drawer is built on top of [vaul-svelte](https://vaul-svelte.com) and is a po
                     height: {
                       type: "tween",
                       duration: 500,
-                      easing: cubicInOut,
+                      easing: cubicInOut
                     },
-                    y: { type: "tween", duration: 500, easing: cubicInOut },
+                    y: { type: "tween", duration: 500, easing: cubicInOut }
                   },
                   fill: "var(--color-foreground)",
-                  fillOpacity: 0.9,
+                  fillOpacity: 0.9
                 },
-                highlight: { area: { fill: "none" } },
+                highlight: { area: { fill: "none" } }
               }}
             />
           </div>
@@ -290,7 +288,6 @@ The Sonner component is provided by [svelte-sonner](https://svelte-sonner.vercel
   import { toast } from "svelte-sonner";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button
   variant="outline"
   onclick={() =>
@@ -298,8 +295,8 @@ The Sonner component is provided by [svelte-sonner](https://svelte-sonner.vercel
       description: "Sunday, December 03, 2023 at 9:00 AM",
       action: {
         label: "Undo",
-        onClick: () => console.info("Undo"),
-      },
+        onClick: () => console.info("Undo")
+      }
     })}
 >
   Show Toast

@@ -6,6 +6,9 @@ import { parseArgs } from "node:util";
 /** Directory bundled with this package that contains the Svelte starter template. */
 export const TEMPLATE_DIR = join(import.meta.dir, "ez_svelte_template");
 
+/** Placeholder in Dockerfile.executable replaced with the project name during init. */
+export const EXECUTABLE_NAME_PLACEHOLDER = "ez-svelte-app";
+
 const SKIP_DIR_NAMES = new Set([
   "node_modules",
   ".svelte-kit",
@@ -21,6 +24,20 @@ const SKIP_DIR_NAMES = new Set([
  */
 export function derivePackageName(folderPath: string): string {
   return basename(resolve(folderPath));
+}
+
+/**
+ * Derives a filesystem-safe executable name for Dockerfile.executable.
+ * Falls back to the template placeholder when sanitization yields nothing usable.
+ */
+export function deriveExecutableName(packageName: string): string {
+  const sanitized = packageName
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .replace(/-+/g, "-");
+
+  return sanitized || EXECUTABLE_NAME_PLACEHOLDER;
 }
 
 /**
@@ -92,6 +109,24 @@ export async function updatePackageJsonName(
   await writeFile(packageJsonPath, `${JSON.stringify(pkg, null, 2)}\n`, "utf8");
 }
 
+/** Rewrites Dockerfile.executable to use the project-specific binary name. */
+export async function updateDockerExecutableName(
+  destinationDir: string,
+  executableName: string,
+): Promise<void> {
+  const dockerfilePath = join(destinationDir, "Dockerfile.executable");
+  if (!existsSync(dockerfilePath)) {
+    return;
+  }
+
+  const raw = await readFile(dockerfilePath, "utf8");
+  await writeFile(
+    dockerfilePath,
+    raw.replaceAll(EXECUTABLE_NAME_PLACEHOLDER, executableName),
+    "utf8",
+  );
+}
+
 /**
  * Copies ez_svelte_template into folder and rewrites package.json name.
  */
@@ -113,6 +148,10 @@ export async function initializeProject(folder: string): Promise<string> {
 
   const packageName = derivePackageName(destinationDir);
   await updatePackageJsonName(destinationDir, packageName);
+  await updateDockerExecutableName(
+    destinationDir,
+    deriveExecutableName(packageName),
+  );
 
   return destinationDir;
 }

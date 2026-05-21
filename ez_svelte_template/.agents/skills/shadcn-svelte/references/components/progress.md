@@ -16,7 +16,6 @@ Displays an indicator showing the completion progress of a task, typically displ
     return () => clearTimeout(timer);
   });
 </script>
-
 <Progress {value} max={100} class="w-[60%]" />
 ```
 

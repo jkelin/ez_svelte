@@ -11,7 +11,6 @@ Displays a button or a component that looks like a button.
   import ArrowUpIcon from "@lucide/svelte/icons/arrow-up";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <div class="flex flex-wrap items-center gap-2 md:flex-row">
   <Button variant="outline">Button</Button>
   <Button variant="outline" size="icon" aria-label="Submit">
@@ -47,7 +46,6 @@ bun x shadcn-svelte@latest add button
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button variant="outline">Button</Button>
 ```
 
@@ -60,7 +58,6 @@ bun x shadcn-svelte@latest add button
   import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <div class="flex flex-col items-start gap-8 sm:flex-row">
   <div class="flex items-start gap-2">
     <Button size="sm" variant="outline">Small</Button>
@@ -84,6 +81,7 @@ bun x shadcn-svelte@latest add button
 ```
 
 ```svelte
+
 <Button size="sm" variant="outline">Small</Button>
 <Button size="icon-sm" aria-label="Submit" variant="outline">
   <ArrowUpRightIcon />
@@ -106,7 +104,6 @@ bun x shadcn-svelte@latest add button
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button>Button</Button>
 ```
 
@@ -120,7 +117,6 @@ bun x shadcn-svelte@latest add button
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button variant="outline">Outline</Button>
 ```
 
@@ -134,7 +130,6 @@ bun x shadcn-svelte@latest add button
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button variant="secondary">Secondary</Button>
 ```
 
@@ -148,7 +143,6 @@ bun x shadcn-svelte@latest add button
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button variant="ghost">Ghost</Button>
 ```
 
@@ -162,7 +156,6 @@ bun x shadcn-svelte@latest add button
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button variant="destructive">Destructive</Button>
 ```
 
@@ -176,7 +169,6 @@ bun x shadcn-svelte@latest add button
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button variant="link">Link</Button>
 ```
 
@@ -191,7 +183,6 @@ bun x shadcn-svelte@latest add button
   import CircleFadingArrowUpIcon from "@lucide/svelte/icons/circle-fading-arrow-up";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button variant="outline" size="icon" aria-label="Submit">
   <CircleFadingArrowUpIcon />
 </Button>
@@ -212,7 +203,6 @@ The spacing between the icon and the text is automatically adjusted based on the
   import IconGitBranch from "@lucide/svelte/icons/git-branch";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button variant="outline" size="sm">
   <IconGitBranch /> New Branch
 </Button>
@@ -233,7 +223,6 @@ Use the `rounded-full` class to make the button rounded.
   import ArrowUpIcon from "@lucide/svelte/icons/arrow-up";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <div class="flex flex-col gap-8">
   <Button variant="outline" size="icon" class="rounded-full">
     <ArrowUpIcon />
@@ -254,7 +243,6 @@ Use the `rounded-full` class to make the button rounded.
   import { Button } from "$lib/components/ui/button/index.js";
   import { Spinner } from "$lib/components/ui/spinner/index.js";
 </script>
-
 <Button size="sm" variant="outline" disabled>
   <Spinner />
   Submit
@@ -288,7 +276,6 @@ To create a button group, use the `ButtonGroup` component. See the [Button Group
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
   let label = $state("personal");
 </script>
-
 <ButtonGroup.Root>
   <ButtonGroup.Root class="hidden sm:flex">
     <Button variant="outline" size="icon-sm" aria-label="Go Back">
@@ -464,7 +451,6 @@ You can convert the `<button>` into an `<a>` element by simply passing an `href`
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button href="/dashboard">Dashboard</Button>
 ```
 
@@ -474,7 +460,6 @@ Alternatively, you can use the `buttonVariants` helper to create a link that loo
 <script lang="ts">
   import { buttonVariants } from "$lib/components/ui/button";
 </script>
-
 <a href="/dashboard" class={buttonVariants({ variant: "outline" })}>
   Dashboard
 </a>

@@ -9,7 +9,6 @@ An opinionated toast component for Svelte.
   import { toast } from "svelte-sonner";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button
   variant="outline"
   onclick={() =>
@@ -17,8 +16,8 @@ An opinionated toast component for Svelte.
       description: "Sunday, December 03, 2023 at 9:00 AM",
       action: {
         label: "Undo",
-        onClick: () => console.info("Undo"),
-      },
+        onClick: () => console.info("Undo")
+      }
     })}
 >
   Show Toast
@@ -60,7 +59,6 @@ Add the Toaster component
   import { Toaster } from "$lib/components/ui/sonner/index.js";
   let { children } = $props();
 </script>
-
 <Toaster />
 {@render children?.()}
 ```
@@ -85,7 +83,6 @@ Add the Toaster component
   import { toast } from "svelte-sonner";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <div class="flex flex-wrap gap-2">
   <Button variant="outline" onclick={() => toast("Event has been created")}
     >Default</Button
@@ -121,13 +118,13 @@ Add the Toaster component
       toast.promise<{ name: string }>(
         () =>
           new Promise((resolve) =>
-            setTimeout(() => resolve({ name: "Event" }), 2000),
+            setTimeout(() => resolve({ name: "Event" }), 2000)
           ),
         {
           loading: "Loading...",
           success: (data) => `${data.name} has been created`,
-          error: "Error",
-        },
+          error: "Error"
+        }
       );
     }}
   >
@@ -158,7 +155,6 @@ components/ui/sonner.svelte
   import { mode } from "mode-watcher";
   let { ...restProps }: SonnerProps = $props();
 </script>
-
 <Sonner
   theme={mode.current}
   class="toaster group"

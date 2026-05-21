@@ -68,7 +68,7 @@ const config = {
 };
 ```
 
-If you are _not_ using SvelteKit, then you'll need to update your path aliases in your `tsconfig.json` and `vite.config.ts`.
+If you are *not* using SvelteKit, then you'll need to update your path aliases in your `tsconfig.json` and `vite.config.ts`.
 
 tsconfig.json
 
@@ -176,8 +176,7 @@ src/routes/layout.css
   --sidebar-ring: oklch(0.439 0 0);
 }
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
@@ -249,7 +248,6 @@ src/routes/+layout.svelte
   import "../app.css";
   let { children } = $props();
 </script>
-
 {@render children?.()}
 ```
 

@@ -78,7 +78,7 @@ Path aliases have to be set up in your `svelte.config.js` file.
 
 ### aliases.lib
 
-Import alias for your library, which is _typically_ where you store your components, utils, hooks, etc.
+Import alias for your library, which is *typically* where you store your components, utils, hooks, etc.
 
 components.json
 

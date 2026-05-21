@@ -12,7 +12,6 @@ For sighted users to preview content available behind a link.
   import * as Avatar from "$lib/components/ui/avatar/index.js";
   import * as HoverCard from "$lib/components/ui/hover-card/index.js";
 </script>
-
 <HoverCard.Root>
   <HoverCard.Trigger
     href="https://github.com/sveltejs"
@@ -33,7 +32,7 @@ For sighted users to preview content available behind a link.
         <p class="text-sm">Cybernetically enhanced web apps.</p>
         <div class="flex items-center pt-2">
           <CalendarDaysIcon class="me-2 size-4 opacity-70" />
-          <span class="text-xs text-muted-foreground">
+          <span class="text-muted-foreground text-xs">
             Joined September 2022
           </span>
         </div>
@@ -69,7 +68,6 @@ bun x shadcn-svelte@latest add hover-card
 <HoverCard.Root>
   <HoverCard.Trigger>Hover</HoverCard.Trigger>
   <HoverCard.Content>
-    SvelteKit - Web development, streamlined
-  </HoverCard.Content>
+    SvelteKit - Web development, streamlined </HoverCard.Content>
 </HoverCard.Root>
 ```

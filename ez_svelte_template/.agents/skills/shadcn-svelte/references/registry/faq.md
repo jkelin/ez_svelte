@@ -42,7 +42,7 @@ Here's an example of a complex component that installs a page, two components, a
       "type": "registry:file",
       "target": "hello.config.ts"
     }
-  ]
+ ]
 }
 ```
 
@@ -59,7 +59,7 @@ To add a new color you need to add it to `cssVars` under `light` and `dark` keys
   "description": "A complex hello world component",
   "files": [
     // ...
-  ],
+ ],
   "cssVars": {
     "light": {
       "brand-background": "20 14.3% 4.1%",
@@ -88,7 +88,7 @@ To add or override a theme variable you add it to `cssVars.theme` under the key 
   "description": "A complex hello world component",
   "files": [
     // ...
-  ],
+ ],
   "cssVars": {
     "theme": {
       "text-base": "3rem",

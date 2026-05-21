@@ -7,7 +7,6 @@ Displays a badge or a component that looks like a badge.
   import { Badge } from "$lib/components/ui/badge/index.js";
   import BadgeCheckIcon from "@lucide/svelte/icons/badge-check";
 </script>
-
 <div class="flex flex-col items-center gap-2">
   <div class="flex w-full flex-wrap gap-2">
     <Badge>Badge</Badge>
@@ -72,6 +71,5 @@ You can use the `badgeVariants` helper to create a link that looks like a badge.
 <script lang="ts">
   import { badgeVariants } from "$lib/components/ui/badge/index.js";
 </script>
-
 <a href="/dashboard" class={badgeVariants({ variant: "outline" })}>Badge</a>
 ```

@@ -10,7 +10,6 @@ An image element with a fallback for representing the user.
 <script lang="ts">
   import * as Avatar from "$lib/components/ui/avatar/index.js";
 </script>
-
 <div class="flex flex-row flex-wrap items-center gap-12">
   <Avatar.Root>
     <Avatar.Image src="https://github.com/shadcn.png" alt="@shadcn" />
@@ -21,7 +20,7 @@ An image element with a fallback for representing the user.
     <Avatar.Fallback>ER</Avatar.Fallback>
   </Avatar.Root>
   <div
-    class="flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background *:data-[slot=avatar]:grayscale"
+    class="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale"
   >
     <Avatar.Root>
       <Avatar.Image src="https://github.com/shadcn.png" alt="@shadcn" />

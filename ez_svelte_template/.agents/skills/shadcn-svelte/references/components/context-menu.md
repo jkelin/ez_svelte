@@ -1,6 +1,6 @@
 # Context Menu
 
-Displays a menu to the user such as a set of actions or functions triggered by right click.
+Displays a menu to the user  such as a set of actions or functions  triggered by right click.
 
 [Docs](https://bits-ui.com/docs/components/context-menu)
 
@@ -13,7 +13,6 @@ Displays a menu to the user such as a set of actions or functions triggered by r
   let showFullURLs = $state(true);
   let value = $state("pedro");
 </script>
-
 <ContextMenu.Root>
   <ContextMenu.Trigger
     class="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm"

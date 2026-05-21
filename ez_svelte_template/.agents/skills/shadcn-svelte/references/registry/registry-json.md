@@ -22,7 +22,7 @@ registry.json
           "path": "src/lib/registry/blocks/hello-world/hello-world.svelte",
           "type": "registry:component"
         }
-      ]
+     ]
     }
   ]
 }
@@ -87,7 +87,7 @@ registry.json
           "path": "src/lib/registry/blocks/hello-world/hello-world.svelte",
           "type": "registry:component"
         }
-      ]
+     ]
     }
   ]
 }
@@ -159,12 +159,9 @@ Example transformation:
 
 When the user installs your component, the latest `@next` version will be used instead of `1.0.0-next.1` ```json
 {
-"dependencies": {
-"paneforge": "1.0.0-next.1", // overrideDependencies: []
-"paneforge": "1.0.0-next.5" // overrideDependencies: ["paneforge@next"]
+  "dependencies": {
+    "paneforge": "1.0.0-next.1", // overrideDependencies: []
+    "paneforge": "1.0.0-next.5" // overrideDependencies: ["paneforge@next"]
+  }
 }
-}
-
-```
-
 ```

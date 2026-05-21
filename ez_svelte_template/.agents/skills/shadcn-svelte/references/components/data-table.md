@@ -17,7 +17,7 @@ Powerful table and datagrids built using TanStack Table.
     getCoreRowModel,
     getFilteredRowModel,
     getPaginationRowModel,
-    getSortedRowModel,
+    getSortedRowModel
   } from "@tanstack/table-core";
   import { createRawSnippet } from "svelte";
   import DataTableCheckbox from "./data-table/data-table-checkbox.svelte";
@@ -31,7 +31,7 @@ Powerful table and datagrids built using TanStack Table.
     FlexRender,
     createSvelteTable,
     renderComponent,
-    renderSnippet,
+    renderSnippet
   } from "$lib/components/ui/data-table/index.js";
   type Payment = {
     id: string;
@@ -44,33 +44,33 @@ Powerful table and datagrids built using TanStack Table.
       id: "m5gr84i9",
       amount: 316,
       status: "Success",
-      email: "ken99@yahoo.com",
+      email: "ken99@yahoo.com"
     },
     {
       id: "3u1reuv4",
       amount: 242,
       status: "Success",
-      email: "Abe45@gmail.com",
+      email: "Abe45@gmail.com"
     },
     {
       id: "derv1ws0",
       amount: 837,
       status: "Processing",
-      email: "Monserrat44@gmail.com",
+      email: "Monserrat44@gmail.com"
     },
     {
       id: "5kma53ae",
       amount: 874,
       status: "Success",
-      email: "Silas22@gmail.com",
+      email: "Silas22@gmail.com"
     },
     {
       id: "bhqecj4p",
       amount: 721,
       status: "Failed",
-      email: "carmella@hotmail.com",
-    },
-  ];
+      email: "carmella@hotmail.com"
+    }
+ ];
   const columns: ColumnDef<Payment>[] = [
     {
       id: "select",
@@ -81,16 +81,16 @@ Powerful table and datagrids built using TanStack Table.
             table.getIsSomePageRowsSelected() &&
             !table.getIsAllPageRowsSelected(),
           onCheckedChange: (value) => table.toggleAllPageRowsSelected(!!value),
-          "aria-label": "Select all",
+          "aria-label": "Select all"
         }),
       cell: ({ row }) =>
         renderComponent(DataTableCheckbox, {
           checked: row.getIsSelected(),
           onCheckedChange: (value) => row.toggleSelected(!!value),
-          "aria-label": "Select row",
+          "aria-label": "Select row"
         }),
       enableSorting: false,
-      enableHiding: false,
+      enableHiding: false
     },
     {
       accessorKey: "status",
@@ -100,71 +100,66 @@ Powerful table and datagrids built using TanStack Table.
           (getStatus) => {
             const { status } = getStatus();
             return {
-              render: () => `<div class="capitalize">${status}</div>`,
-            };
-          },
+              render: () => `<div class="capitalize">${status}</div>` };
+          }
         );
         return renderSnippet(statusSnippet, {
-          status: row.original.status,
+          status: row.original.status
         });
-      },
+      }
     },
     {
       accessorKey: "email",
       header: ({ column }) =>
         renderComponent(DataTableEmailButton, {
-          onclick: column.getToggleSortingHandler(),
+          onclick: column.getToggleSortingHandler()
         }),
       cell: ({ row }) => {
         const emailSnippet = createRawSnippet<[{ email: string }]>(
           (getEmail) => {
             const { email } = getEmail();
             return {
-              render: () => `<div class="lowercase">${email}</div>`,
-            };
-          },
+              render: () => `<div class="lowercase">${email}</div>` };
+          }
         );
         return renderSnippet(emailSnippet, {
-          email: row.original.email,
+          email: row.original.email
         });
-      },
+      }
     },
     {
       accessorKey: "amount",
       header: () => {
         const amountHeaderSnippet = createRawSnippet(() => {
           return {
-            render: () => `<div class="text-end">Amount</div>`,
-          };
+            render: () => `<div class="text-end">Amount</div>` };
         });
         return renderSnippet(amountHeaderSnippet);
       },
       cell: ({ row }) => {
         const formatter = new Intl.NumberFormat("en-US", {
           style: "currency",
-          currency: "USD",
+          currency: "USD"
         });
         const amountCellSnippet = createRawSnippet<[{ amount: number }]>(
           (getAmount) => {
             const { amount } = getAmount();
             const formatted = formatter.format(amount);
             return {
-              render: () =>
-                `<div class="text-end font-medium">${formatted}</div>`,
-            };
-          },
+              render: () => `<div class="text-end font-medium">${formatted}</div>` };
+          }
         );
         return renderSnippet(amountCellSnippet, {
-          amount: row.original.amount,
+          amount: row.original.amount
         });
-      },
+      }
     },
     {
       id: "actions",
       enableHiding: false,
       cell: ({ row }) =>
-        renderComponent(DataTableActions, { id: row.original.id }),
-    },
+        renderComponent(DataTableActions, { id: row.original.id })
+    }
   ];
   let pagination = $state<PaginationState>({ pageIndex: 0, pageSize: 10 });
   let sorting = $state<SortingState>([]);
@@ -191,7 +186,7 @@ Powerful table and datagrids built using TanStack Table.
       },
       get columnFilters() {
         return columnFilters;
-      },
+      }
     },
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -231,10 +226,9 @@ Powerful table and datagrids built using TanStack Table.
       } else {
         rowSelection = updater;
       }
-    },
+    }
   });
 </script>
-
 <div class="-mb-8 w-full">
   <div class="flex items-center py-4">
     <Input
@@ -312,7 +306,7 @@ Powerful table and datagrids built using TanStack Table.
     </Table.Root>
   </div>
   <div class="flex items-center justify-end space-x-2 pt-4">
-    <div class="flex-1 text-sm text-muted-foreground">
+    <div class="text-muted-foreground flex-1 text-sm">
       {table.getFilteredSelectedRowModel().rows.length} of
       {table.getFilteredRowModel().rows.length} row(s) selected.
     </div>
@@ -352,16 +346,17 @@ Tip: If you find yourself using the same table in multiple places, you can alway
 
 This guide will show you how to use [TanStack Table](https://tanstack.com/table) and the `<Table />` component to build your own custom data table. We'll cover the following topics:
 
-- [Basic Table](#basic-table)
-- [Row Actions](#row-actions)
-- [Pagination](#pagination)
-- [Sorting](#sorting)
-- [Filtering](#filtering)
-- [Visibility](#visibility)
-- [Row Selection](#row-selection)
+- [Basic Table](#basic-table)  
+- [Row Actions](#row-actions)  
+- [Pagination](#pagination)  
+- [Sorting](#sorting)  
+- [Filtering](#filtering)  
+- [Visibility](#visibility)  
+- [Row Selection](#row-selection)  
 - [Reusable Components](#reusable-components) ## Installation
 
-1.  Add the `<Table />` component to your project along with the `data-table` helpers. These helpers enable TanStack Table v8 to work with Svelte 5 Snippets, Components, etc.
+1. 
+   Add the `<Table />` component to your project along with the `data-table` helpers. These helpers enable TanStack Table v8 to work with Svelte 5 Snippets, Components, etc.
 
 ```bash
 pnpm dlx shadcn-svelte@latest add table data-table
@@ -375,7 +370,8 @@ npx shadcn-svelte@latest add table data-table
 bun x shadcn-svelte@latest add table data-table
 ```
 
-2.  Add `@tanstack/table-core` as a dependency:
+2. 
+   Add `@tanstack/table-core` as a dependency:
 
 ```bash
 pnpm i @tanstack/table-core
@@ -470,8 +466,7 @@ export const columns: ColumnDef<Payment>[] = [
   {
     accessorKey: "amount",
     header: "Amount",
-  },
-];
+  },];
 ```
 
 **Note:** Columns are where you define the core of what your table will look like. They define the data that will be displayed, how it will be formatted, sorted and filtered.
@@ -503,7 +498,6 @@ routes/payments/data-table.svelte
     getCoreRowModel: getCoreRowModel(),
   });
 </script>
-
 <div class="rounded-md border">
   <Table.Root>
     <Table.Header>
@@ -570,7 +564,6 @@ routes/payments/+page.svelte
   import { columns } from "./columns.js";
   let { data } = $props();
 </script>
-
 <DataTable data={data.payments} {columns} />
 ```
 
@@ -607,10 +600,9 @@ export const columns: ColumnDef<Payment>[] = [
           const { amount } = getAmount();
           const formatted = formatter.format(amount);
           return {
-            render: () =>
-              `<div class="text-end font-medium">${formatted}</div>`,
+            render: () => `<div class="text-end font-medium">${formatted}</div>`,
           };
-        },
+        }
       );
       return renderSnippet(amountCellSnippet, {
         amount: row.original.amount,
@@ -653,7 +645,6 @@ routes/payments/data-table-actions.svelte
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
   let { id }: { id: string } = $props();
 </script>
-
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>
     {#snippet child({ props })}
@@ -700,8 +691,7 @@ export const columns: ColumnDef<Payment>[] = [
       // You can pass whatever you need from `row.original` to the component
       return renderComponent(DataTableActions, { id: row.original.id });
     },
-  },
-];
+  },];
 ```
 
 You can access the row data using `row.original` in the `cell` function. Use this to handle actions for your row eg. use the `id` to make a DELETE call to your API.
@@ -783,10 +773,10 @@ routes/payments/data-table.svelte
     getPaginationRowModel: getPaginationRowModel(),
   });
 </script>
-
 <div>
   <div class="rounded-md border">
-    <Table.Root></Table.Root>
+    <Table.Root>
+    </Table.Root>
   </div>
   <div class="flex items-center justify-end space-x-2 py-4">
     <Button
@@ -829,7 +819,6 @@ routes/payments/data-table-email-button.svelte
   let { variant = "ghost", ...restProps }: ComponentProps<typeof Button> =
     $props();
 </script>
-
 <Button {variant} {...restProps}>
   Email
   <ArrowUpDownIcon class="ms-2" />
@@ -903,8 +892,7 @@ export const columns: ColumnDef<Payment>[] = [
       renderComponent(DataTableEmailButton, {
         onclick: column.getToggleSortingHandler(),
       }),
-  },
-];
+  },];
 ```
 
 This will automatically sort the table (asc and desc) when the user toggles on the header cell.
@@ -975,7 +963,6 @@ Let's add a search input to filter emails in our table.
     },
   });
 </script>
-
 <div>
   <div class="flex items-center py-4">
     <Input
@@ -1076,7 +1063,6 @@ Adding column visibility is fairly simple using `@tanstack/table-core` visibilit
     },
   });
 </script>
-
 <div>
   <div class="flex items-center py-4">
     <Input
@@ -1138,7 +1124,6 @@ routes/payments/data-table-checkbox.svelte
     ...restProps
   }: ComponentProps<typeof Checkbox> = $props();
 </script>
-
 <Checkbox bind:checked={() => checked, onCheckedChange} {...restProps} />
 ```
 
@@ -1173,8 +1158,7 @@ export const columns: ColumnDef<Payment>[] = [
       }),
     enableSorting: false,
     enableHiding: false,
-  },
-];
+  },];
 ```
 
 ### Update `<DataTable />` routes/payments/data-table.svelte
@@ -1272,7 +1256,7 @@ This adds a checkbox to each row and a checkbox in the header to select all rows
 You can show the number of selected rows using the `table.getFilteredSelectedRowModel()` API.
 
 ```svelte
-<div class="flex-1 text-sm text-muted-foreground">
+<div class="text-muted-foreground flex-1 text-sm">
   {table.getFilteredSelectedRowModel().rows.length} of{" "}
   {table.getFilteredRowModel().rows.length} row(s) selected.
 </div>

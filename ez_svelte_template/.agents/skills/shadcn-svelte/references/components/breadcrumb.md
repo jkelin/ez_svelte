@@ -7,7 +7,6 @@ Displays the path to the current resource using a hierarchy of links.
   import * as Breadcrumb from "$lib/components/ui/breadcrumb/index.js";
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
 </script>
-
 <Breadcrumb.Root>
   <Breadcrumb.List>
     <Breadcrumb.Item>
@@ -90,7 +89,6 @@ Use a custom component in the `<slot>` of `<Breadcrumb.Separator />` to create a
   import SlashIcon from "@lucide/svelte/icons/slash";
   import * as Breadcrumb from "$lib/components/ui/breadcrumb/index.js";
 </script>
-
 <Breadcrumb.Root>
   <Breadcrumb.List>
     <Breadcrumb.Item>
@@ -117,7 +115,6 @@ Use a custom component in the `<slot>` of `<Breadcrumb.Separator />` to create a
   import SlashIcon from "@lucide/svelte/icons/slash";
   import * as Breadcrumb from "$lib/components/ui/breadcrumb/index.js";
 </script>
-
 <Breadcrumb.Root>
   <Breadcrumb.List>
     <Breadcrumb.Item>
@@ -133,7 +130,7 @@ Use a custom component in the `<slot>` of `<Breadcrumb.Separator />` to create a
 </Breadcrumb.Root>
 ```
 
----
+***
 
 ### Dropdown
 
@@ -146,7 +143,6 @@ You can compose `<Breadcrumb.Item />` with a `<DropdownMenu />` to create a drop
   import * as Breadcrumb from "$lib/components/ui/breadcrumb/index.js";
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
 </script>
-
 <Breadcrumb.Root>
   <Breadcrumb.List>
     <Breadcrumb.Item>
@@ -201,7 +197,7 @@ You can compose `<Breadcrumb.Item />` with a `<DropdownMenu />` to create a drop
 </Breadcrumb.Item>
 ```
 
----
+***
 
 ### Collapsed
 
@@ -211,7 +207,6 @@ We provide a `<Breadcrumb.Ellipsis />` component to show a collapsed state when 
 <script lang="ts">
   import * as Breadcrumb from "$lib/components/ui/breadcrumb/index.js";
 </script>
-
 <Breadcrumb.Root>
   <Breadcrumb.List>
     <Breadcrumb.Item>
@@ -248,7 +243,7 @@ We provide a `<Breadcrumb.Ellipsis />` component to show a collapsed state when 
 </Breadcrumb.Root>
 ```
 
----
+***
 
 ### Link component
 
@@ -258,7 +253,6 @@ To use a custom link component from your routing library, you can use the `asChi
 <script lang="ts">
   import * as Breadcrumb from "$lib/components/ui/breadcrumb/index.js";
 </script>
-
 <Breadcrumb.Root>
   <Breadcrumb.List>
     <Breadcrumb.Item>
@@ -290,7 +284,7 @@ To use a custom link component from your routing library, you can use the `asChi
 </Breadcrumb.Root>
 ```
 
----
+***
 
 ### Responsive
 
@@ -310,13 +304,12 @@ It displays a dropdown on desktop and a drawer on mobile.
     { href: "#", label: "Documentation" },
     { href: "#", label: "Building Your Application" },
     { href: "#", label: "Data Fetching" },
-    { label: "Caching and Revalidating" },
-  ];
+    { label: "Caching and Revalidating" }
+ ];
   const ITEMS_TO_DISPLAY = 3;
   let open = $state(false);
   const isDesktop = new MediaQuery("(min-width: 768px)");
 </script>
-
 <Breadcrumb.Root>
   <Breadcrumb.List>
     <Breadcrumb.Item>

@@ -14,7 +14,6 @@ A set of layered sections of contentknown as tab panelsthat are displayed one at
   import { Input } from "$lib/components/ui/input/index.js";
   import { Label } from "$lib/components/ui/label/index.js";
 </script>
-
 <div class="-mb-4 flex w-full max-w-sm flex-col gap-6">
   <Tabs.Root value="account">
     <Tabs.List>

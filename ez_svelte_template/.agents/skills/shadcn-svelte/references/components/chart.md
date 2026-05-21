@@ -24,9 +24,8 @@ We designed the `Chart` component with composition in mind. **You build your cha
   import { BarChart } from "layerchart";
   const data = [
     // ...
-  ];
+ ];
 </script>
-
 <Chart.Container>
   <BarChart {data} x="date" y="value">
     {#snippet tooltip()}
@@ -75,7 +74,7 @@ lib/components/example-chart.svelte
     { month: "April", desktop: 73, mobile: 190 },
     { month: "May", desktop: 209, mobile: 130 },
     { month: "June", desktop: 214, mobile: 140 },
-  ];
+ ];
 </script>
 ```
 
@@ -118,20 +117,19 @@ These components handle a lot of the common chart scaffolding for you, while all
     { month: "March", desktop: 237, mobile: 120 },
     { month: "April", desktop: 73, mobile: 190 },
     { month: "May", desktop: 209, mobile: 130 },
-    { month: "June", desktop: 214, mobile: 140 },
-  ];
+    { month: "June", desktop: 214, mobile: 140 }
+ ];
   const chartConfig = {
     desktop: {
       label: "Desktop",
-      color: "#2563eb",
+      color: "#2563eb"
     },
     mobile: {
       label: "Mobile",
-      color: "#60a5fa",
-    },
+      color: "#60a5fa"
+    }
   } satisfies Chart.ChartConfig;
 </script>
-
 <Chart.Container config={chartConfig} class="min-h-[200px] w-full">
   <BarChart
     data={chartData}
@@ -144,14 +142,14 @@ These components handle a lot of the common chart scaffolding for you, while all
       {
         key: "desktop",
         label: chartConfig.desktop.label,
-        color: chartConfig.desktop.color,
+        color: chartConfig.desktop.color
       },
       {
         key: "mobile",
         label: chartConfig.mobile.label,
-        color: chartConfig.mobile.color,
-      },
-    ]}
+        color: chartConfig.mobile.color
+      }
+   ]}
   />
 </Chart.Container>
 ```
@@ -186,7 +184,7 @@ The `props` prop is how you can pass custom props to the various components that
         label: chartConfig.mobile.label,
         color: chartConfig.mobile.color,
       },
-    ]}
+   ]}
     props={{
       xAxis: {
         format: (d) => d.slice(0, 3),
@@ -207,20 +205,19 @@ The `props` prop is how you can pass custom props to the various components that
     { month: "March", desktop: 237, mobile: 120 },
     { month: "April", desktop: 73, mobile: 190 },
     { month: "May", desktop: 209, mobile: 130 },
-    { month: "June", desktop: 214, mobile: 140 },
-  ];
+    { month: "June", desktop: 214, mobile: 140 }
+ ];
   const chartConfig = {
     desktop: {
       label: "Desktop",
-      color: "#2563eb",
+      color: "#2563eb"
     },
     mobile: {
       label: "Mobile",
-      color: "#60a5fa",
-    },
+      color: "#60a5fa"
+    }
   } satisfies Chart.ChartConfig;
 </script>
-
 <Chart.Container config={chartConfig} class="min-h-[200px] w-full">
   <BarChart
     data={chartData}
@@ -233,18 +230,18 @@ The `props` prop is how you can pass custom props to the various components that
       {
         key: "desktop",
         label: chartConfig.desktop.label,
-        color: chartConfig.desktop.color,
+        color: chartConfig.desktop.color
       },
       {
         key: "mobile",
         label: chartConfig.mobile.label,
-        color: chartConfig.mobile.color,
-      },
-    ]}
+        color: chartConfig.mobile.color
+      }
+   ]}
     props={{
       xAxis: {
-        format: (d) => d.slice(0, 3),
-      },
+        format: (d) => d.slice(0, 3)
+      }
     }}
   />
 </Chart.Container>
@@ -279,7 +276,7 @@ We'll replace the `tooltip={false}` prop with the `tooltip` snippet where we'll 
         label: chartConfig.mobile.label,
         color: chartConfig.mobile.color,
       },
-    ]}
+   ]}
     props={{
       xAxis: {
         format: (d) => d.slice(0, 3),
@@ -304,20 +301,19 @@ We'll replace the `tooltip={false}` prop with the `tooltip` snippet where we'll 
     { month: "March", desktop: 237, mobile: 120 },
     { month: "April", desktop: 73, mobile: 190 },
     { month: "May", desktop: 209, mobile: 130 },
-    { month: "June", desktop: 214, mobile: 140 },
-  ];
+    { month: "June", desktop: 214, mobile: 140 }
+ ];
   const chartConfig = {
     desktop: {
       label: "Desktop",
-      color: "#2563eb",
+      color: "#2563eb"
     },
     mobile: {
       label: "Mobile",
-      color: "#60a5fa",
-    },
+      color: "#60a5fa"
+    }
   } satisfies Chart.ChartConfig;
 </script>
-
 <Chart.Container config={chartConfig} class="min-h-[200px] w-full">
   <BarChart
     data={chartData}
@@ -329,14 +325,14 @@ We'll replace the `tooltip={false}` prop with the `tooltip` snippet where we'll 
       {
         key: "desktop",
         label: chartConfig.desktop.label,
-        color: chartConfig.desktop.color,
+        color: chartConfig.desktop.color
       },
       {
         key: "mobile",
         label: chartConfig.mobile.label,
-        color: chartConfig.mobile.color,
-      },
-    ]}
+        color: chartConfig.mobile.color
+      }
+   ]}
   >
     {#snippet tooltip()}
       <Chart.Tooltip />
@@ -369,7 +365,7 @@ We'll replace the `tooltip={false}` prop with the `tooltip` snippet where we'll 
         label: chartConfig.mobile.label,
         color: chartConfig.mobile.color,
       },
-    ]}
+   ]}
     props={{
       xAxis: {
         format: (d) => d.slice(0, 3),
@@ -394,20 +390,19 @@ We'll replace the `tooltip={false}` prop with the `tooltip` snippet where we'll 
     { month: "March", desktop: 237, mobile: 120 },
     { month: "April", desktop: 73, mobile: 190 },
     { month: "May", desktop: 209, mobile: 130 },
-    { month: "June", desktop: 214, mobile: 140 },
-  ];
+    { month: "June", desktop: 214, mobile: 140 }
+ ];
   const chartConfig = {
     desktop: {
       label: "Desktop",
-      color: "#2563eb",
+      color: "#2563eb"
     },
     mobile: {
       label: "Mobile",
-      color: "#60a5fa",
-    },
+      color: "#60a5fa"
+    }
   } satisfies Chart.ChartConfig;
 </script>
-
 <Chart.Container config={chartConfig} class="min-h-[200px] w-full">
   <BarChart
     data={chartData}
@@ -420,14 +415,14 @@ We'll replace the `tooltip={false}` prop with the `tooltip` snippet where we'll 
       {
         key: "desktop",
         label: chartConfig.desktop.label,
-        color: chartConfig.desktop.color,
+        color: chartConfig.desktop.color
       },
       {
         key: "mobile",
         label: chartConfig.mobile.label,
-        color: chartConfig.mobile.color,
-      },
-    ]}
+        color: chartConfig.mobile.color
+      }
+   ]}
   >
     {#snippet tooltip()}
       <Chart.Tooltip />
@@ -438,7 +433,7 @@ We'll replace the `tooltip={false}` prop with the `tooltip` snippet where we'll 
 
 Done. You've built your first chart! What's next?
 
-- [Themes and Colors](https://shadcn-svelte.com/docs/components/chart#theming)
+- [Themes and Colors](https://shadcn-svelte.com/docs/components/chart#theming)  
 - [Tooltip](https://shadcn-svelte.com/docs/components/chart#tooltip) ## Chart Config
 
 The chart config is where you define the labels, icons and colors for a chart.
@@ -495,7 +490,6 @@ src/routes/layout.css
 ```
 
 ### Add the color to your `chartConfig` ```svelte
-
 <script lang="ts">
   const chartConfig = {
     desktop: {
@@ -508,8 +502,7 @@ src/routes/layout.css
     },
   } satisfies Chart.ChartConfig;
 </script>
-
-````
+```
 
 ### hex, hsl or oklch
 
@@ -524,7 +517,7 @@ You can also define your colors directly in the chart config. Use the color form
     },
   } satisfies Chart.ChartConfig;
 </script>
-````
+```
 
 ### Using Colors
 
@@ -541,8 +534,7 @@ To use the theme colors in your chart, reference the colors using the format `va
 ```ts
 const chartData = [
   { browser: "chrome", visitors: 275, color: "var(--color-chrome)" },
-  { browser: "safari", visitors: 200, color: "var(--color-safari)" },
-];
+  { browser: "safari", visitors: 200, color: "var(--color-safari)" },];
 ```
 
 #### Tailwind
@@ -559,9 +551,8 @@ A chart tooltip contains a label, name, indicator and value. You can use a combi
 <script lang="ts">
   import TooltipDemo from "$lib/components/chart-tooltip-demo-item.svelte";
 </script>
-
 <div
-  class="grid aspect-video w-full max-w-md justify-center text-foreground md:grid-cols-2 [&>div]:relative [&>div]:flex [&>div]:h-[137px] [&>div]:w-[224px] [&>div]:items-center [&>div]:justify-center [&>div]:p-4"
+  class="text-foreground grid aspect-video w-full max-w-md justify-center md:grid-cols-2 [&>div]:relative [&>div]:flex [&>div]:h-[137px] [&>div]:w-[224px] [&>div]:items-center [&>div]:justify-center [&>div]:p-4"
 >
   <div>
     <div class="absolute start-[-35px] top-[45px] z-10 text-sm font-medium">
@@ -591,8 +582,8 @@ A chart tooltip contains a label, name, indicator and value. You can use a combi
       label="Page Views"
       payload={[
         { name: "Desktop", value: 186, color: "var(--chart-1)" },
-        { name: "Mobile", value: 80, color: "var(--chart-2)" },
-      ]}
+        { name: "Mobile", value: 80, color: "var(--chart-2)" }
+     ]}
       class="w-[8rem]"
     />
   </div>
@@ -625,8 +616,8 @@ A chart tooltip contains a label, name, indicator and value. You can use a combi
       hideLabel
       payload={[
         { name: "Chrome", value: 1286, color: "var(--chart-3)" },
-        { name: "Firefox", value: 1000, color: "var(--chart-4)" },
-      ]}
+        { name: "Firefox", value: 1000, color: "var(--chart-4)" }
+     ]}
       indicator="dashed"
       class="w-[8rem]"
     />
@@ -684,16 +675,16 @@ Chart comes with the `<Chart.Tooltip>` component. You can use this component to 
 
 Use the following props to customize the tooltip.
 
-| Prop             | Type                     | Description                                             |
-| :--------------- | :----------------------- | :------------------------------------------------------ |
-| `labelKey`       | string                   | The config or data key to use for the label.            |
-| `nameKey`        | string                   | The config or data key to use for the name.             |
-| `indicator`      | `dot` `line` or `dashed` | The indicator style for the tooltip.                    |
-| `hideLabel`      | boolean                  | Whether to hide the label.                              |
-| `hideIndicator`  | boolean                  | Whether to hide the indicator.                          |
-| `label`          | string                   | A custom label for the tooltip                          |
-| `labelFormatter` | function                 | A function to format the label.                         |
-| `formatter`      | Snippet                  | A snippet to provide flexible rendering of the tooltip. |
+| Prop                           | Type                                                        | Description                                                           |
+| :--------------------------------------------------------- | :-------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
+| `labelKey`       | string                                                      | The config or data key to use for the label.                          |
+| `nameKey`        | string                                                      | The config or data key to use for the name.                           |
+| `indicator`      | `dot` `line` or `dashed` | The indicator style for the tooltip.                                  |
+| `hideLabel`      | boolean                                                     | Whether to hide the label.                                            |
+| `hideIndicator`  | boolean                                                     | Whether to hide the indicator.                                        |
+| `label`          | string                                                      | A custom label for the tooltip                                        |
+| `labelFormatter` | function                                                    | A function to format the label.                                       |
+| `formatter`      | Snippet                                                     | A snippet to provide flexible rendering of the tooltip. |
 
 ### Colors
 
@@ -708,7 +699,7 @@ To use a custom key for tooltip label and names, use the `labelKey` and `nameKey
   const chartData = [
     { browser: "chrome", visitors: 187, color: "var(--color-chrome)" },
     { browser: "safari", visitors: 200, color: "var(--color-safari)" },
-  ];
+ ];
   const chartConfig = {
     visitors: {
       label: "Total Visitors",
@@ -723,7 +714,6 @@ To use a custom key for tooltip label and names, use the `labelKey` and `nameKey
     },
   } satisfies ChartConfig;
 </script>
-
 <Chart.Tooltip labelKey="visitors" nameKey="browser" />
 ```
 

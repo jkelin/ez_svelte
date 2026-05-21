@@ -4,7 +4,7 @@ How to use shadcn-svelte with JavaScript.
 
 This project and the components are written in TypeScript. We recommend using TypeScript for your project as well.
 
-However, we provide a JavaScript version of the components as well. The JavaScript version is _only_ available via the [CLI](https://shadcn-svelte.com/docs/cli).
+However, we provide a JavaScript version of the components as well. The JavaScript version is *only* available via the [CLI](https://shadcn-svelte.com/docs/cli).
 
 To opt-out of TypeScript, you can use the `typescript` flag in your `components.json` file.
 

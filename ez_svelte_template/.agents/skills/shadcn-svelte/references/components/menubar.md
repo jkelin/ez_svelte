@@ -13,7 +13,6 @@ A visually persistent menu common in desktop applications that provides quick ac
   let fullUrls = $state(true);
   let profileRadioValue = $state("benoit");
 </script>
-
 <Menubar.Root>
   <Menubar.Menu>
     <Menubar.Trigger>File</Menubar.Trigger>

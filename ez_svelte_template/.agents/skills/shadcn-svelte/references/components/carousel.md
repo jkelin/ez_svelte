@@ -11,7 +11,6 @@ A carousel with motion and swipe built using Embla.
   import * as Card from "$lib/components/ui/card/index.js";
   import * as Carousel from "$lib/components/ui/carousel/index.js";
 </script>
-
 <Carousel.Root class="w-full max-w-xs">
   <Carousel.Content>
     {#each Array(5), i}
@@ -82,10 +81,9 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
   import * as Card from "$lib/components/ui/card/index.js";
   import * as Carousel from "$lib/components/ui/carousel/index.js";
 </script>
-
 <Carousel.Root
   opts={{
-    align: "start",
+    align: "start"
   }}
   class="w-full max-w-sm"
 >
@@ -110,6 +108,7 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
 ```
 
 ```svelte
+
 <Carousel.Root>
   <Carousel.Content>
     <Carousel.Item class="basis-1/3">...</Carousel.Item>
@@ -120,6 +119,7 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
 ```
 
 ```svelte
+
 <Carousel.Root>
   <Carousel.Content>
     <Carousel.Item class="md:basis-1/2 lg:basis-1/3">...</Carousel.Item>
@@ -138,7 +138,6 @@ To set the spacing between the items, we use a `ps-[VALUE]` utility on the `<Car
   import * as Card from "$lib/components/ui/card/index.js";
   import * as Carousel from "$lib/components/ui/carousel/index.js";
 </script>
-
 <Carousel.Root class="w-full max-w-sm">
   <Carousel.Content class="-ms-1">
     {#each Array(5) as _, i (i)}
@@ -189,10 +188,9 @@ Use the `orientation` prop to set the orientation of the carousel.
   import * as Card from "$lib/components/ui/card/index.js";
   import * as Carousel from "$lib/components/ui/carousel/index.js";
 </script>
-
 <Carousel.Root
   opts={{
-    align: "start",
+    align: "start"
   }}
   orientation="vertical"
   class="w-full max-w-xs"
@@ -265,7 +263,6 @@ Use reactive state and the `setApi` callback to get an instance of the carousel 
     }
   });
 </script>
-
 <div>
   <Carousel.Root
     setApi={(emblaApi) => (api = emblaApi)}
@@ -287,7 +284,7 @@ Use reactive state and the `setApi` callback to get an instance of the carousel 
     <Carousel.Previous />
     <Carousel.Next />
   </Carousel.Root>
-  <div class="py-2 text-center text-sm text-muted-foreground">
+  <div class="text-muted-foreground py-2 text-center text-sm">
     Slide {current} of {count}
   </div>
 </div>
@@ -309,7 +306,6 @@ Use reactive state and the `setApi` callback to get an instance of the carousel 
     }
   });
 </script>
-
 <Carousel.Root setApi={(emblaApi) => (api = emblaApi)}>
   <Carousel.Content>
     <Carousel.Item>...</Carousel.Item>
@@ -336,7 +332,6 @@ You can listen to events using the api instance from `bind:api`.
     }
   });
 </script>
-
 <Carousel.Root setApi={(emblaApi) => (api = emblaApi)}>
   <Carousel.Content>
     <Carousel.Item>...</Carousel.Item>
@@ -355,14 +350,14 @@ You can use the `plugins` prop to add plugins to the carousel.
   import Autoplay from "embla-carousel-autoplay";
   import * as Carousel from "$lib/components/ui/carousel/index.js";
 </script>
-
 <Carousel.Root
   plugins={[
     Autoplay({
       delay: 2000,
     }),
-  ]}
-></Carousel.Root>
+ ]}
+>
+</Carousel.Root>
 ```
 
 ```svelte
@@ -372,7 +367,6 @@ You can use the `plugins` prop to add plugins to the carousel.
   import * as Carousel from "$lib/components/ui/carousel/index.js";
   const plugin = Autoplay({ delay: 2000, stopOnInteraction: true });
 </script>
-
 <Carousel.Root
   plugins={[plugin]}
   class="w-full max-w-xs"

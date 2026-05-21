@@ -13,7 +13,6 @@ Displays rich content in a portal, triggered by a button.
   import { Label } from "$lib/components/ui/label/index.js";
   import * as Popover from "$lib/components/ui/popover/index.js";
 </script>
-
 <Popover.Root>
   <Popover.Trigger class={buttonVariants({ variant: "outline" })}
     >Open popover</Popover.Trigger
@@ -22,7 +21,7 @@ Displays rich content in a portal, triggered by a button.
     <div class="grid gap-4">
       <div class="space-y-2">
         <h4 class="leading-none font-medium">Dimensions</h4>
-        <p class="text-sm text-muted-foreground">
+        <p class="text-muted-foreground text-sm">
           Set the dimensions for the layer.
         </p>
       </div>

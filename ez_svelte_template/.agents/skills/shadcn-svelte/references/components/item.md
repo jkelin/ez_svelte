@@ -13,7 +13,6 @@ You can pretty much achieve the same result with the `div` element and some clas
   import BadgeCheckIcon from "@lucide/svelte/icons/badge-check";
   import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 </script>
-
 <div class="flex w-full max-w-md flex-col gap-6">
   <Item.Root variant="outline">
     <Item.Content>
@@ -94,7 +93,6 @@ If you only need to display content such as a title, description, and actions, u
   import * as Item from "$lib/components/ui/item/index.js";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <div class="flex flex-col gap-6">
   <Item.Root>
     <Item.Content>
@@ -143,7 +141,6 @@ The `Item` component has different sizes for different use cases. For example, y
   import BadgeCheckIcon from "@lucide/svelte/icons/badge-check";
   import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 </script>
-
 <div class="flex w-full max-w-md flex-col gap-6">
   <Item.Root variant="outline">
     <Item.Content>
@@ -182,7 +179,6 @@ The `Item` component has different sizes for different use cases. For example, y
   import { Button } from "$lib/components/ui/button/index.js";
   import ShieldAlertIcon from "@lucide/svelte/icons/shield-alert";
 </script>
-
 <div class="flex w-full max-w-lg flex-col gap-6">
   <Item.Root variant="outline">
     <Item.Media variant="icon">
@@ -210,7 +206,6 @@ The `Item` component has different sizes for different use cases. For example, y
   import { Button } from "$lib/components/ui/button/index.js";
   import Plus from "@lucide/svelte/icons/plus";
 </script>
-
 <div class="flex w-full max-w-lg flex-col gap-6">
   <Item.Root variant="outline">
     <Item.Media>
@@ -237,7 +232,7 @@ The `Item` component has different sizes for different use cases. For example, y
   <Item.Root variant="outline">
     <Item.Media>
       <div
-        class="flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background *:data-[slot=avatar]:grayscale"
+        class="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale"
       >
         <Avatar.Root class="hidden sm:flex">
           <Avatar.Image src="https://github.com/shadcn.png" alt="@shadcn" />
@@ -282,23 +277,22 @@ The `Item` component has different sizes for different use cases. For example, y
       title: "Midnight City Lights",
       artist: "Neon Dreams",
       album: "Electric Nights",
-      duration: "3:45",
+      duration: "3:45"
     },
     {
       title: "Coffee Shop Conversations",
       artist: "The Morning Brew",
       album: "Urban Stories",
-      duration: "4:05",
+      duration: "4:05"
     },
     {
       title: "Digital Rain",
       artist: "Cyber Symphony",
       album: "Binary Beats",
-      duration: "3:30",
-    },
-  ];
+      duration: "3:30"
+    }
+ ];
 </script>
-
 <div class="flex w-full max-w-md flex-col gap-6">
   <div class="flex w-full max-w-md flex-col gap-4">
     {#each music as song (song)}
@@ -344,21 +338,20 @@ The `Item` component has different sizes for different use cases. For example, y
     {
       username: "shadcn",
       avatar: "https://github.com/shadcn.png",
-      email: "shadcn@vercel.com",
+      email: "shadcn@vercel.com"
     },
     {
       username: "maxleiter",
       avatar: "https://github.com/maxleiter.png",
-      email: "maxleiter@vercel.com",
+      email: "maxleiter@vercel.com"
     },
     {
       username: "evilrabbit",
       avatar: "https://github.com/evilrabbit.png",
-      email: "evilrabbit@vercel.com",
-    },
-  ];
+      email: "evilrabbit@vercel.com"
+    }
+ ];
 </script>
-
 <div class="flex w-full max-w-md flex-col gap-6">
   <Item.Group>
     {#each people as person, index (person.username)}
@@ -379,8 +372,7 @@ The `Item` component has different sizes for different use cases. For example, y
           </Button>
         </Item.Actions>
       </Item.Root>
-      {#if index !== people.length - 1}
-        <Item.Separator />
+      {#if index !== people.length - 1} <Item.Separator />
       {/if}
     {/each}
   </Item.Group>
@@ -398,25 +390,24 @@ The `Item` component has different sizes for different use cases. For example, y
       description: "Everyday tasks and UI generation.",
       image:
         "https://images.unsplash.com/photo-1650804068570-7fb2e3dbf888?q=80&w=640&auto=format&fit=crop",
-      credit: "Valeria Reverdo on Unsplash",
+      credit: "Valeria Reverdo on Unsplash"
     },
     {
       name: "v0-1.5-lg",
       description: "Advanced thinking or reasoning.",
       image:
         "https://images.unsplash.com/photo-1610280777472-54133d004c8c?q=80&w=640&auto=format&fit=crop",
-      credit: "Michael Oeser on Unsplash",
+      credit: "Michael Oeser on Unsplash"
     },
     {
       name: "v0-2.0-mini",
       description: "Open Source model for everyone.",
       image:
         "https://images.unsplash.com/photo-1602146057681-08560aee8cde?q=80&w=640&auto=format&fit=crop",
-      credit: "Cherry Laithang on Unsplash",
-    },
-  ];
+      credit: "Cherry Laithang on Unsplash"
+    }
+ ];
 </script>
-
 <div class="flex w-full max-w-xl flex-col gap-6">
   <Item.Group class="grid grid-cols-3 gap-4">
     {#each models as model (model.name)}
@@ -450,7 +441,6 @@ To render an item as a link, use the the `child` snippet. The hover and focus st
   import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
   import ExternalLinkIcon from "@lucide/svelte/icons/external-link";
 </script>
-
 <div class="flex w-full max-w-md flex-col gap-4">
   <Item.Root>
     {#snippet child({ props })}
@@ -498,21 +488,20 @@ To render an item as a link, use the the `child` snippet. The hover and focus st
     {
       username: "shadcn",
       avatar: "https://github.com/shadcn.png",
-      email: "shadcn@vercel.com",
+      email: "shadcn@vercel.com"
     },
     {
       username: "maxleiter",
       avatar: "https://github.com/maxleiter.png",
-      email: "maxleiter@vercel.com",
+      email: "maxleiter@vercel.com"
     },
     {
       username: "evilrabbit",
       avatar: "https://github.com/evilrabbit.png",
-      email: "evilrabbit@vercel.com",
-    },
-  ];
+      email: "evilrabbit@vercel.com"
+    }
+ ];
 </script>
-
 <div class="flex min-h-64 w-full max-w-md flex-col items-center gap-6">
   <DropdownMenu.Root>
     <DropdownMenu.Trigger>

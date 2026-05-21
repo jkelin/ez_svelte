@@ -14,14 +14,13 @@ Displays a list of options for the user to pick fromtriggered by a button.
     { value: "banana", label: "Banana" },
     { value: "blueberry", label: "Blueberry" },
     { value: "grapes", label: "Grapes" },
-    { value: "pineapple", label: "Pineapple" },
-  ];
+    { value: "pineapple", label: "Pineapple" }
+ ];
   let value = $state("");
   const triggerContent = $derived(
-    fruits.find((f) => f.value === value)?.label ?? "Select a fruit",
+    fruits.find((f) => f.value === value)?.label ?? "Select a fruit"
   );
 </script>
-
 <Select.Root type="single" name="favoriteFruit" bind:value>
   <Select.Trigger class="w-[180px]">
     {triggerContent}
@@ -84,7 +83,6 @@ bun x shadcn-svelte@latest add select
 <script lang="ts">
   import * as Select from "$lib/components/ui/select/index.js";
 </script>
-
 <Select.Root type="single">
   <Select.Trigger class="w-[280px]">Select a timezone</Select.Trigger>
   <Select.Content>

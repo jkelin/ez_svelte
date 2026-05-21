@@ -10,7 +10,6 @@ A vertically stacked set of interactive headings that each reveal a section of c
 <script lang="ts">
   import * as Accordion from "$lib/components/ui/accordion/index.js";
 </script>
-
 <Accordion.Root type="single" class="w-full sm:max-w-[70%]" value="item-1">
   <Accordion.Item value="item-1">
     <Accordion.Trigger>Product Information</Accordion.Trigger>

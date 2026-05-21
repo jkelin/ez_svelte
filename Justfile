@@ -32,4 +32,4 @@ template_dev:
 
 [working-directory: "ez_svelte_template"]
 update_skills:
-  bunx .agents/skills/update-skills/scripts/update_skills.ts
+  bunx skills update

@@ -50,7 +50,8 @@ Components use namespace imports:
 import * as Dialog from "$lib/components/ui/dialog/index.js";
 
 <!-- Single components -->
-import {Button} from "$lib/components/ui/button/index.js"; import {Input} from "$lib/components/ui/input/index.js";
+import { Button } from "$lib/components/ui/button/index.js";
+import { Input } from "$lib/components/ui/input/index.js";
 ```
 
 ### Form Implementation
@@ -106,18 +107,17 @@ Detailed documentation is organized in `references/`:
 ### Finding Component Documentation
 
 For any component, read `references/components/[component-name].md`:
-
 - Button → `references/components/button.md`
 - Dialog → `references/components/dialog.md`
 - Data Table → `references/components/data-table.md`
 
 ## Common Tasks
 
-| Task            | Reference                                  |
-| --------------- | ------------------------------------------ |
+| Task | Reference |
+|------|-----------|
 | Add a component | `pnpm dlx shadcn-svelte@latest add [name]` |
-| Form validation | `references/components/form.md`            |
-| Data tables     | `references/components/data-table.md`      |
-| Theming/colors  | `references/theming.md`                    |
-| Dark mode       | `references/dark-mode/svelte.md`           |
-| Custom registry | `references/registry/getting-started.md`   |
+| Form validation | `references/components/form.md` |
+| Data tables | `references/components/data-table.md` |
+| Theming/colors | `references/theming.md` |
+| Dark mode | `references/dark-mode/svelte.md` |
+| Custom registry | `references/registry/getting-started.md` |

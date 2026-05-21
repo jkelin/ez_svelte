@@ -16,7 +16,6 @@ Fast, composable, unstyled command menu for Svelte.
   import UserIcon from "@lucide/svelte/icons/user";
   import * as Command from "$lib/components/ui/command/index.js";
 </script>
-
 <Command.Root class="rounded-lg border shadow-md md:min-w-[450px]">
   <Command.Input placeholder="Type a command or search..." />
   <Command.List>
@@ -120,12 +119,11 @@ bun x shadcn-svelte@latest add command
     }
   }
 </script>
-
 <svelte:document onkeydown={handleKeydown} />
-<p class="text-sm text-muted-foreground">
+<p class="text-muted-foreground text-sm">
   Press
   <kbd
-    class="pointer-events-none inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100 select-none"
+    class="bg-muted text-muted-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-medium opacity-100 select-none"
   >
     <span class="text-xs"></span>J
   </kbd>
@@ -186,7 +184,6 @@ lib/components/example-command-menu.svelte
     }
   }
 </script>
-
 <svelte:document onkeydown={handleKeydown} />
 <Command.Dialog bind:open>
   <Command.Input placeholder="Type a command or search..." />

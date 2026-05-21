@@ -8,10 +8,10 @@ This documentation site is now running Tailwind v4. If you're looking for the ol
 
 - The `@latest` CLI can now initialize projects with Tailwind v4 and Svelte 5.
 - Full support for the new `@theme` directive and `@theme inline` option.
-- All components are updated for Tailwind v4 and Svelte 5.
+- All components are updated for Tailwind v4 and Svelte 5.  
 - Every primitive that renders an element now has a `data-slot` attribute for styling.
-- We've fixed and cleaned up the style of the components.
-- Buttons now use the default cursor.
+- We've fixed and cleaned up the style of the components.  
+- Buttons now use the default cursor.  
 - We're deprecating the `default` style. New projects will use `new-york` .
 - HSL colors are now converted to OKLCH. **Note: this is non-breaking. Your existing apps with Tailwind v3 will continue to work. When you add new components, they'll still be in Tailwind v3 with the style configured in `components.json` until you upgrade. Only new projects start with Tailwind v4.**
 
@@ -65,28 +65,24 @@ The upgrade script will automatically migrate your project to the latest PostCSS
 ```
 
 #### Uninstall `@tailwindcss/postcss` ```bash
-
 pnpm remove @tailwindcss/postcss
-
-````
+```
 
 ```bash
 npm uninstall @tailwindcss/postcss
-````
+```
 
 ```bash
 bun remove @tailwindcss/postcss
 ```
 
 #### Install `@tailwindcss/vite` ```bash
-
 pnpm i @tailwindcss/vite -D
-
-````
+```
 
 ```bash
 npm i @tailwindcss/vite -D
-````
+```
 
 ```bash
 bun install @tailwindcss/vite -D
@@ -303,8 +299,7 @@ app.css
 @import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
 :root {
-  --background: hsl(0 0% 100%) /* <- Wrap in HSL */;
-  --foreground: hsl(240 10% 3.9%);
+  --background: hsl(0 0% 100%) /* <- Wrap in HSL */;  --foreground: hsl(240 10% 3.9%);
   --muted: hsl(240 4.8% 95.9%);
   --muted-foreground: hsl(240 3.8% 46.1%);
   --popover: hsl(0 0% 100%);
@@ -363,8 +358,7 @@ app.css
 }
 @theme inline {
   /* Radius (for rounded-*) */
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   /* Colors */

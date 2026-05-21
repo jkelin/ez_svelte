@@ -12,13 +12,12 @@ A date picker component with range and presets.
   import {
     getLocalTimeZone,
     today,
-    type CalendarDate,
+    type CalendarDate
   } from "@internationalized/date";
   const id = $props.id();
   let open = $state(false);
   let value = $state<CalendarDate | undefined>();
 </script>
-
 <div class="flex flex-col gap-3">
   <Label for="{id}-date" class="px-1">Date of birth</Label>
   <Popover.Root bind:open>
@@ -78,7 +77,6 @@ lib/components/example-date-picker.svelte
   });
   let value = $state<DateValue>();
 </script>
-
 <Popover.Root>
   <Popover.Trigger>
     {#snippet child({ props })}
@@ -86,7 +84,7 @@ lib/components/example-date-picker.svelte
         variant="outline"
         class={cn(
           "w-[280px] justify-start text-start font-normal",
-          !value && "text-muted-foreground",
+          !value && "text-muted-foreground"
         )}
         {...props}
       >
@@ -115,13 +113,12 @@ lib/components/example-date-picker.svelte
   import {
     getLocalTimeZone,
     today,
-    type CalendarDate,
+    type CalendarDate
   } from "@internationalized/date";
   const id = $props.id();
   let open = $state(false);
   let value = $state<CalendarDate | undefined>();
 </script>
-
 <div class="flex flex-col gap-3">
   <Label for="{id}-date" class="px-1">Date of birth</Label>
   <Popover.Root bind:open>
@@ -172,7 +169,6 @@ lib/components/example-date-picker.svelte
   let open = $state(false);
   let value = $state<CalendarDate | undefined>();
 </script>
-
 <div class="flex gap-4">
   <div class="flex flex-col gap-3">
     <Label for="{id}-date" class="px-1">Date</Label>
@@ -210,7 +206,7 @@ lib/components/example-date-picker.svelte
       id="{id}-time"
       step="1"
       value="10:30:00"
-      class="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+      class="bg-background appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
     />
   </div>
 </div>
@@ -232,7 +228,7 @@ This component uses the `chrono-node` library to parse natural language dates.
   import {
     CalendarDate,
     getLocalTimeZone,
-    type DateValue,
+    type DateValue
   } from "@internationalized/date";
   import { untrack } from "svelte";
   function formatDate(date: DateValue | undefined) {
@@ -240,7 +236,7 @@ This component uses the `chrono-node` library to parse natural language dates.
     return date.toDate(getLocalTimeZone()).toLocaleDateString("en-US", {
       day: "2-digit",
       month: "long",
-      year: "numeric",
+      year: "numeric"
     });
   }
   const id = $props.id();
@@ -253,13 +249,12 @@ This component uses the `chrono-node` library to parse natural language dates.
         return new CalendarDate(
           date.getFullYear(),
           date.getMonth() + 1,
-          date.getDate(),
+          date.getDate()
         );
       return undefined;
-    }),
+    })
   );
 </script>
-
 <div class="flex flex-col gap-3">
   <Label for="{id}-date" class="px-1">Schedule Date</Label>
   <div class="relative flex gap-2">
@@ -274,7 +269,7 @@ This component uses the `chrono-node` library to parse natural language dates.
             value = new CalendarDate(
               date.getFullYear(),
               date.getMonth() + 1,
-              date.getDate(),
+              date.getDate()
             );
           }
         }
@@ -314,7 +309,7 @@ This component uses the `chrono-node` library to parse natural language dates.
       </Popover.Content>
     </Popover.Root>
   </div>
-  <div class="px-1 text-sm text-muted-foreground">
+  <div class="text-muted-foreground px-1 text-sm">
     Your post will be published on
     <span class="font-medium">{formatDate(value)}</span>.
   </div>

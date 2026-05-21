@@ -13,7 +13,6 @@ A set of two-state buttons that can be toggled on or off.
   import HeartIcon from "@lucide/svelte/icons/heart";
   import StarIcon from "@lucide/svelte/icons/star";
 </script>
-
 <ToggleGroup.Root type="multiple" variant="outline" spacing={2} size="sm">
   <ToggleGroup.Item
     value="star"
@@ -83,7 +82,6 @@ bun x shadcn-svelte@latest add toggle-group
   import UnderlineIcon from "@lucide/svelte/icons/underline";
   import * as ToggleGroup from "$lib/components/ui/toggle-group/index.js";
 </script>
-
 <ToggleGroup.Root variant="outline" type="multiple">
   <ToggleGroup.Item value="bold" aria-label="Toggle bold">
     <BoldIcon class="size-4" />
@@ -106,7 +104,6 @@ bun x shadcn-svelte@latest add toggle-group
   import UnderlineIcon from "@lucide/svelte/icons/underline";
   import * as ToggleGroup from "$lib/components/ui/toggle-group/index.js";
 </script>
-
 <ToggleGroup.Root type="single">
   <ToggleGroup.Item value="bold" aria-label="Toggle bold">
     <BoldIcon class="size-4" />
@@ -129,7 +126,6 @@ bun x shadcn-svelte@latest add toggle-group
   import UnderlineIcon from "@lucide/svelte/icons/underline";
   import * as ToggleGroup from "$lib/components/ui/toggle-group/index.js";
 </script>
-
 <ToggleGroup.Root size="sm" type="single">
   <ToggleGroup.Item value="bold" aria-label="Toggle bold">
     <BoldIcon class="size-4" />
@@ -152,7 +148,6 @@ bun x shadcn-svelte@latest add toggle-group
   import UnderlineIcon from "@lucide/svelte/icons/underline";
   import * as ToggleGroup from "$lib/components/ui/toggle-group/index.js";
 </script>
-
 <ToggleGroup.Root size="lg" type="multiple">
   <ToggleGroup.Item value="bold" aria-label="Toggle bold">
     <BoldIcon class="size-4" />
@@ -175,7 +170,6 @@ bun x shadcn-svelte@latest add toggle-group
   import UnderlineIcon from "@lucide/svelte/icons/underline";
   import * as ToggleGroup from "$lib/components/ui/toggle-group/index.js";
 </script>
-
 <ToggleGroup.Root disabled type="single">
   <ToggleGroup.Item value="bold" aria-label="Toggle bold">
     <BoldIcon class="size-4" />
@@ -200,7 +194,6 @@ Use `spacing={2}` to add spacing between toggle group items.
   import HeartIcon from "@lucide/svelte/icons/heart";
   import StarIcon from "@lucide/svelte/icons/star";
 </script>
-
 <ToggleGroup.Root type="multiple" variant="outline" spacing={2} size="sm">
   <ToggleGroup.Item
     value="star"

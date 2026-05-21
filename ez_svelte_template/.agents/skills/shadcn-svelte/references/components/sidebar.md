@@ -63,7 +63,7 @@ A `Sidebar` component is composed of the following parts:
 
 - `Sidebar.Provider` \- Handles collapsible state.
 - `Sidebar.Root` \- The sidebar container.
-- `Sidebar.Header` and `Sidebar.Footer` \- Sticky at the top and bottom of the sidebar.
+- `Sidebar.Header` and `Sidebar.Footer` \- Sticky at the top and bottom of the sidebar.  
 - `Sidebar.Content` \- Scrollable content.
 - `Sidebar.Group` \- Section within the `Sidebar.Content` .
 - `Sidebar.Trigger` \- Trigger for the `Sidebar` .
@@ -80,7 +80,6 @@ src/routes/+layout.svelte
   import AppSidebar from "$lib/components/app-sidebar.svelte";
   let { children } = $props();
 </script>
-
 <Sidebar.Provider>
   <AppSidebar />
   <main>
@@ -96,7 +95,6 @@ src/lib/components/app-sidebar.svelte
 <script lang="ts">
   import * as Sidebar from "$lib/components/ui/sidebar/index.js";
 </script>
-
 <Sidebar.Root>
   <Sidebar.Header />
   <Sidebar.Content>
@@ -121,7 +119,6 @@ src/routes/+layout.svelte
   import AppSidebar from "$lib/components/app-sidebar.svelte";
   let { children } = $props();
 </script>
-
 <Sidebar.Provider>
   <AppSidebar />
   <main>
@@ -139,7 +136,6 @@ src/lib/components/app-sidebar.svelte
 <script lang="ts">
   import * as Sidebar from "$lib/components/ui/sidebar/index.js";
 </script>
-
 <Sidebar.Root>
   <Sidebar.Content />
 </Sidebar.Root>
@@ -186,9 +182,8 @@ src/lib/components/app-sidebar.svelte
       url: "#",
       icon: SettingsIcon,
     },
-  ];
+ ];
 </script>
-
 <Sidebar.Root>
   <Sidebar.Content>
     <Sidebar.Group>
@@ -232,10 +227,10 @@ The `Sidebar.Provider` component is used to provide the sidebar context to the `
 
 ### Props
 
-| Name           | Type                      | Description                                                                                                                             |
-| -------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `open`         | `boolean`                 | Open state of the sidebar (bindable).                                                                                                   |
-| `onOpenChange` | `(open: boolean) => void` | A callback fired _after_ the open state of the sidebar changes if uncontrolled, and _before_ the sidebar opens or closes if controlled. |
+| Name                         | Type                             | Description                                                                                                                                           |
+| -------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `open`         | `boolean`                 | Open state of the sidebar (bindable).                                                                                                                 |
+| `onOpenChange` | `(open: boolean) => void` | A callback fired *after* the open state of the sidebar changes if uncontrolled, and *before* the sidebar opens or closes if controlled. |
 
 ### Width
 
@@ -284,16 +279,15 @@ The main `Sidebar` component used to render a collapsible sidebar.
 <script lang="ts">
   import * as Sidebar from "$lib/components/ui/sidebar/index.js";
 </script>
-
 <Sidebar.Root />
 ```
 
 ### Props
 
-| Property      | Type                              | Description                       |
-| ------------- | --------------------------------- | --------------------------------- |
-| `side`        | `left` or `right`                 | The side of the sidebar.          |
-| `variant`     | `sidebar`, `floating`, or `inset` | The variant of the sidebar.       |
+| Property                    | Type                                                                 | Description                                     |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `side`        | `left` or `right`                               | The side of the sidebar.                        |
+| `variant`     | `sidebar`, `floating`, or `inset` | The variant of the sidebar.                     |
 | `collapsible` | `offcanvas`, `icon`, or `none`    | Collapsible state of the sidebar. |
 
 ### side
@@ -322,7 +316,8 @@ Available options are `sidebar`, `floating` and `inset`.
 <Sidebar.Provider>
   <Sidebar.Root variant="inset">
     <Sidebar.Inset>
-      <main></main>
+      <main>
+      </main>
     </Sidebar.Inset>
   </Sidebar.Root>
 </Sidebar.Provider>
@@ -338,15 +333,15 @@ Available options are `offcanvas`, `icon` and `none`.
 <Sidebar.Root collapsible="offcanvas | icon | none" />
 ```
 
-| Prop        | Description                                                  |
-| ----------- | ------------------------------------------------------------ |
+| Prop                      | Description                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `offcanvas` | A collapsible sidebar that slides in from the left or right. |
 | `icon`      | A sidebar that collapses to icons.                           |
-| `none`      | A non-collapsible sidebar.                                   |
+| `none`      | A non-collapsible sidebar.                     |
 
 ## useSidebar
 
-The `useSidebar` function is used to hook into the sidebar context. It returns a reactive class instance, so it _cannot_ be destructured. Additionally, it must be called during the lifecycle of the component.
+The `useSidebar` function is used to hook into the sidebar context. It returns a reactive class instance, so it *cannot* be destructured. Additionally, it must be called during the lifecycle of the component.
 
 ```svelte
 <script lang="ts">
@@ -357,15 +352,15 @@ The `useSidebar` function is used to hook into the sidebar context. It returns a
 </script>
 ```
 
-| Property        | Type                      | Description                                   |
-| --------------- | ------------------------- | --------------------------------------------- |
-| `state`         | `expanded` or `collapsed` | The current state of the sidebar.             |
-| `open`          | `boolean`                 | Whether the sidebar is open.                  |
-| `setOpen`       | `(open: boolean) => void` | Sets the open state of the sidebar.           |
-| `openMobile`    | `boolean`                 | Whether the sidebar is open on mobile.        |
-| `setOpenMobile` | `(open: boolean) => void` | Sets the open state of the sidebar on mobile. |
-| `isMobile`      | `boolean`                 | Whether the sidebar is on mobile.             |
-| `toggle`        | `() => void`              | Toggles the sidebar. Desktop and mobile.      |
+| Property                      | Type                                           | Description                                            |
+| --------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `state`         | `expanded` or `collapsed` | The current state of the sidebar.                      |
+| `open`          | `boolean`                               | Whether the sidebar is open.                           |
+| `setOpen`       | `(open: boolean) => void`               | Sets the open state of the sidebar.                    |
+| `openMobile`    | `boolean`                               | Whether the sidebar is open on mobile.                 |
+| `setOpenMobile` | `(open: boolean) => void`               | Sets the open state of the sidebar on mobile.          |
+| `isMobile`      | `boolean`                               | Whether the sidebar is on mobile.                      |
+| `toggle`        | `() => void`                            | Toggles the sidebar. Desktop and mobile. |
 
 ## Sidebar.Header
 
@@ -798,7 +793,6 @@ To create a custom trigger, you can use the `useSidebar` hook.
   import { useSidebar } from "$lib/components/ui/sidebar/index.js";
   const sidebar = useSidebar();
 </script>
-
 <button onclick={() => sidebar.toggle()}>Toggle Sidebar</button>
 ```
 
@@ -828,7 +822,6 @@ A controlled sidebar.
   import * as Sidebar from "$lib/components/ui/sidebar/index.js";
   let myOpen = $state(true);
 </script>
-
 <Sidebar.Provider bind:open={() => myOpen, (newOpen) => (myOpen = newOpen)}>
   <Sidebar.Root />
 </Sidebar.Provider>
@@ -886,7 +879,9 @@ Here are some tips for styling the sidebar based on different states.
 ```svelte
 <Sidebar.MenuItem>
   <Sidebar.MenuButton />
-  <Sidebar.MenuAction class="peer-data-[active=true]/menu-button:opacity-100" />
+  <Sidebar.MenuAction
+    class="peer-data-[active=true]/menu-button:opacity-100"
+  />
 </Sidebar.MenuItem>
 ```
 

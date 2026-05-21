@@ -14,30 +14,30 @@ Autocomplete input and command palette with a list of suggestions.
   const frameworks = [
     {
       value: "sveltekit",
-      label: "SvelteKit",
+      label: "SvelteKit"
     },
     {
       value: "next.js",
-      label: "Next.js",
+      label: "Next.js"
     },
     {
       value: "nuxt.js",
-      label: "Nuxt.js",
+      label: "Nuxt.js"
     },
     {
       value: "remix",
-      label: "Remix",
+      label: "Remix"
     },
     {
       value: "astro",
-      label: "Astro",
-    },
-  ];
+      label: "Astro"
+    }
+ ];
   let open = $state(false);
   let value = $state("");
   let triggerRef = $state<HTMLButtonElement>(null!);
   const selectedValue = $derived(
-    frameworks.find((f) => f.value === value)?.label,
+    frameworks.find((f) => f.value === value)?.label
   );
   // We want to refocus the trigger button when the user selects
   // an item from the list so users can continue navigating the
@@ -49,7 +49,6 @@ Autocomplete input and command palette with a list of suggestions.
     });
   }
 </script>
-
 <Popover.Root bind:open>
   <Popover.Trigger bind:ref={triggerRef}>
     {#snippet child({ props })}
@@ -134,12 +133,12 @@ lib/components/example-combobox.svelte
       value: "astro",
       label: "Astro",
     },
-  ];
+ ];
   let open = $state(false);
   let value = $state("");
   let triggerRef = $state<HTMLButtonElement>(null!);
   const selectedValue = $derived(
-    frameworks.find((f) => f.value === value)?.label,
+    frameworks.find((f) => f.value === value)?.label
   );
   // We want to refocus the trigger button when the user selects
   // an item from the list so users can continue navigating the
@@ -151,7 +150,6 @@ lib/components/example-combobox.svelte
     });
   }
 </script>
-
 <Popover.Root bind:open>
   <Popover.Trigger bind:ref={triggerRef}>
     {#snippet child({ props })}
@@ -184,7 +182,7 @@ lib/components/example-combobox.svelte
               <CheckIcon
                 class={cn(
                   "me-2 size-4",
-                  value !== framework.value && "text-transparent",
+                  value !== framework.value && "text-transparent"
                 )}
               />
               {framework.label}
@@ -215,30 +213,30 @@ Expand
   const frameworks = [
     {
       value: "sveltekit",
-      label: "SvelteKit",
+      label: "SvelteKit"
     },
     {
       value: "next.js",
-      label: "Next.js",
+      label: "Next.js"
     },
     {
       value: "nuxt.js",
-      label: "Nuxt.js",
+      label: "Nuxt.js"
     },
     {
       value: "remix",
-      label: "Remix",
+      label: "Remix"
     },
     {
       value: "astro",
-      label: "Astro",
-    },
-  ];
+      label: "Astro"
+    }
+ ];
   let open = $state(false);
   let value = $state("");
   let triggerRef = $state<HTMLButtonElement>(null!);
   const selectedValue = $derived(
-    frameworks.find((f) => f.value === value)?.label,
+    frameworks.find((f) => f.value === value)?.label
   );
   // We want to refocus the trigger button when the user selects
   // an item from the list so users can continue navigating the
@@ -250,7 +248,6 @@ Expand
     });
   }
 </script>
-
 <Popover.Root bind:open>
   <Popover.Trigger bind:ref={triggerRef}>
     {#snippet child({ props })}
@@ -317,29 +314,29 @@ Expand
     {
       value: "backlog",
       label: "Backlog",
-      icon: CircleHelpIcon,
+      icon: CircleHelpIcon
     },
     {
       value: "todo",
       label: "Todo",
-      icon: CircleIcon,
+      icon: CircleIcon
     },
     {
       value: "in progress",
       label: "In Progress",
-      icon: CircleArrowUpIcon,
+      icon: CircleArrowUpIcon
     },
     {
       value: "done",
       label: "Done",
-      icon: CircleCheckIcon,
+      icon: CircleCheckIcon
     },
     {
       value: "canceled",
       label: "Canceled",
-      icon: CircleXIcon,
-    },
-  ];
+      icon: CircleXIcon
+    }
+ ];
   let open = $state(false);
   let value = $state("");
   const selectedStatus = $derived(statuses.find((s) => s.value === value));
@@ -354,16 +351,15 @@ Expand
   }
   const triggerId = useId();
 </script>
-
 <div class="flex items-center space-x-4">
-  <p class="text-sm text-muted-foreground">Status</p>
+  <p class="text-muted-foreground text-sm">Status</p>
   <Popover.Root bind:open>
     <Popover.Trigger
       id={triggerId}
       class={buttonVariants({
         variant: "outline",
         size: "sm",
-        class: "w-[150px] justify-start",
+        class: "w-[150px] justify-start"
       })}
     >
       {#if selectedStatus}
@@ -393,7 +389,7 @@ Expand
                   class={cn(
                     "me-2 size-4",
                     status.value !== selectedStatus?.value &&
-                      "text-foreground/40",
+                      "text-foreground/40"
                   )}
                 />
                 <span>
@@ -429,8 +425,8 @@ Expand
     "documentation",
     "design",
     "question",
-    "maintenance",
-  ];
+    "maintenance"
+ ];
   let open = $state(false);
   let selectedLabel = $state("feature");
   let triggerRef = $state<HTMLButtonElement>(null!);
@@ -444,13 +440,12 @@ Expand
     });
   }
 </script>
-
 <div
   class="flex w-full flex-col items-start justify-between rounded-md border px-4 py-3 sm:flex-row sm:items-center"
 >
   <p class="text-sm leading-none font-medium">
     <span
-      class="me-2 rounded-lg bg-primary px-2 py-1 text-xs text-primary-foreground"
+      class="bg-primary text-primary-foreground me-2 rounded-lg px-2 py-1 text-xs"
     >
       {selectedLabel}
     </span>
@@ -534,25 +529,25 @@ You can create a responsive combobox by using the `<Popover />` on desktop and t
   const statuses: Status[] = [
     {
       value: "backlog",
-      label: "Backlog",
+      label: "Backlog"
     },
     {
       value: "todo",
-      label: "Todo",
+      label: "Todo"
     },
     {
       value: "in progress",
-      label: "In Progress",
+      label: "In Progress"
     },
     {
       value: "done",
-      label: "Done",
+      label: "Done"
     },
     {
       value: "canceled",
-      label: "Canceled",
-    },
-  ];
+      label: "Canceled"
+    }
+ ];
   let open = $state(false);
   let selectedStatus: Status | null = $state(null);
   let isDesktop = $state(false);
@@ -571,7 +566,6 @@ You can create a responsive combobox by using the `<Popover />` on desktop and t
     open = false;
   }
 </script>
-
 {#if isDesktop}
   <Popover.Root bind:open>
     <Popover.Trigger>

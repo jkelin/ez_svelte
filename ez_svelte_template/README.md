@@ -18,5 +18,5 @@ Skills:
 To update skills, run this command:
 
 ```bash
-bunx skills add https://github.com/antstanley/shadcn-svelte-skill/tree/main/shadcn-svelte
+bunx skills update
 ```

@@ -13,7 +13,6 @@ A window overlaid on either the primary window or another dialog window, renderi
   import { Input } from "$lib/components/ui/input/index.js";
   import { Label } from "$lib/components/ui/label/index.js";
 </script>
-
 <Dialog.Root>
   <form>
     <Dialog.Trigger class={buttonVariants({ variant: "outline" })}
@@ -95,7 +94,6 @@ bun x shadcn-svelte@latest add dialog
   import { Input } from "$lib/components/ui/input/index.js";
   import { Label } from "$lib/components/ui/label/index.js";
 </script>
-
 <Dialog.Root>
   <Dialog.Trigger class={buttonVariants({ variant: "outline" })}
     >Share</Dialog.Trigger

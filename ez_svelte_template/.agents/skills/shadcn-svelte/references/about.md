@@ -23,4 +23,4 @@ Powered by amazing open source projects.
 
 ## License
 
-MIT [shadcn](https://shadcn.com) & [huntabyte](https://twitter.com/huntabyte)
+MIT  [shadcn](https://shadcn.com) & [huntabyte](https://twitter.com/huntabyte)

@@ -10,7 +10,6 @@ Pagination with page navigation, next and previous links.
 <script lang="ts">
   import * as Pagination from "$lib/components/ui/pagination/index.js";
 </script>
-
 <Pagination.Root count={30} page={2}>
   {#snippet children({ pages, currentPage })}
     <Pagination.Content>

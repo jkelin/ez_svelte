@@ -11,7 +11,6 @@ A control that allows the user to toggle between checked and not checked.
   import { Label } from "$lib/components/ui/label/index.js";
   import { Switch } from "$lib/components/ui/switch/index.js";
 </script>
-
 <div class="flex items-center space-x-2">
   <Switch id="airplane-mode" />
   <Label for="airplane-mode">Airplane Mode</Label>

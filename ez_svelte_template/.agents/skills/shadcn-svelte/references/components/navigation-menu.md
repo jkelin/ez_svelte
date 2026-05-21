@@ -22,45 +22,44 @@ A collection of links for navigating websites.
       title: "Alert Dialog",
       href: "/docs/components/alert-dialog",
       description:
-        "A modal dialog that interrupts the user with important content and expects a response.",
+        "A modal dialog that interrupts the user with important content and expects a response."
     },
     {
       title: "Hover Card",
       href: "/docs/components/hover-card",
       description:
-        "For sighted users to preview content available behind a link.",
+        "For sighted users to preview content available behind a link."
     },
     {
       title: "Progress",
       href: "/docs/components/progress",
       description:
-        "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+        "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar."
     },
     {
       title: "Scroll-area",
       href: "/docs/components/scroll-area",
-      description: "Visually or semantically separates content.",
+      description: "Visually or semantically separates content."
     },
     {
       title: "Tabs",
       href: "/docs/components/tabs",
       description:
-        "A set of layered sections of contentknown as tab panelsthat are displayed one at a time.",
+        "A set of layered sections of contentknown as tab panelsthat are displayed one at a time."
     },
     {
       title: "Tooltip",
       href: "/docs/components/tooltip",
       description:
-        "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
-    },
-  ];
+        "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it."
+    }
+ ];
   type ListItemProps = HTMLAttributes<HTMLAnchorElement> & {
     title: string;
     href: string;
     content: string;
   };
 </script>
-
 {#snippet ListItem({
   title,
   content,
@@ -74,13 +73,13 @@ A collection of links for navigating websites.
         <a
           {href}
           class={cn(
-            "block space-y-1 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-            className,
+            "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground block space-y-1 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none",
+            className
           )}
           {...restProps}
         >
           <div class="text-sm leading-none font-medium">{title}</div>
-          <p class="line-clamp-2 text-sm leading-snug text-muted-foreground">
+          <p class="text-muted-foreground line-clamp-2 text-sm leading-snug">
             {content}
           </p>
         </a>
@@ -98,12 +97,12 @@ A collection of links for navigating websites.
         >
           <li class="row-span-3">
             <NavigationMenu.Link
-              class="flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b from-muted/50 to-muted p-4 no-underline outline-hidden select-none focus:shadow-md md:p-6"
+              class="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b p-4 no-underline outline-hidden select-none focus:shadow-md md:p-6"
             >
               {#snippet child({ props })}
                 <a {...props} href="/">
                   <div class="mt-4 mb-2 text-lg font-medium">shadcn-svelte</div>
-                  <p class="text-sm leading-tight text-muted-foreground">
+                  <p class="text-muted-foreground text-sm leading-tight">
                     Beautifully designed components built with Tailwind CSS.
                   </p>
                 </a>
@@ -114,17 +113,17 @@ A collection of links for navigating websites.
             href: "/docs",
             title: "Introduction",
             content:
-              "Re-usable components built using Bits UI and Tailwind CSS.",
+              "Re-usable components built using Bits UI and Tailwind CSS."
           })}
           {@render ListItem({
             href: "/docs/installation",
             title: "Installation",
-            content: "How to install dependencies and structure your app.",
+            content: "How to install dependencies and structure your app."
           })}
           {@render ListItem({
             href: "/docs/components/typography",
             title: "Typography",
-            content: "Styles for headings, paragraphs, lists...etc",
+            content: "Styles for headings, paragraphs, lists...etc"
           })}
         </ul>
       </NavigationMenu.Content>
@@ -139,7 +138,7 @@ A collection of links for navigating websites.
             {@render ListItem({
               href: component.href,
               title: component.title,
-              content: component.description,
+              content: component.description
             })}
           {/each}
         </ul>

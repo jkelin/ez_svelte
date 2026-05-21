@@ -6,7 +6,6 @@ Used to display textual user input from keyboard.
 <script lang="ts">
   import * as Kbd from "$lib/components/ui/kbd/index.js";
 </script>
-
 <div class="flex flex-col items-center gap-4">
   <Kbd.Group>
     <Kbd.Root></Kbd.Root>
@@ -58,9 +57,8 @@ Use the `Kbd.Group` component to group keyboard keys together.
 <script lang="ts">
   import * as Kbd from "$lib/components/ui/kbd/index.js";
 </script>
-
 <div class="flex flex-col items-center gap-4">
-  <p class="text-sm text-muted-foreground">
+  <p class="text-muted-foreground text-sm">
     Use
     <Kbd.Group>
       <Kbd.Root>Ctrl + B</Kbd.Root>
@@ -80,7 +78,6 @@ Use the `Kbd.Root` component inside a `Button` component to display a keyboard k
   import { Button } from "$lib/components/ui/button/index.js";
   import * as Kbd from "$lib/components/ui/kbd/index.js";
 </script>
-
 <div class="flex flex-wrap items-center gap-4">
   <Button variant="outline" size="sm" class="pe-2">
     Accept <Kbd.Root></Kbd.Root>
@@ -102,7 +99,6 @@ You can use the `Kbd.Root` component inside a `Tooltip` component to display a t
   import * as Kbd from "$lib/components/ui/kbd/index.js";
   import * as Tooltip from "$lib/components/ui/tooltip/index.js";
 </script>
-
 <div class="flex flex-wrap gap-4">
   <ButtonGroup.Root>
     <Tooltip.Root>
@@ -147,7 +143,6 @@ You can use the `Kbd.Root` component inside a `InputGroup.Addon` component to di
   import * as InputGroup from "$lib/components/ui/input-group/index.js";
   import SearchIcon from "@lucide/svelte/icons/search";
 </script>
-
 <div class="flex w-full max-w-xs flex-col gap-6">
   <InputGroup.Root>
     <InputGroup.Input placeholder="Search..." />

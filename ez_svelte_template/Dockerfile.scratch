@@ -1,0 +1,45 @@
+# Single-file Bun executable plus client static assets.
+FROM oven/bun:1 AS builder
+
+WORKDIR /app
+
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile --linker isolated --ignore-scripts
+
+COPY . .
+
+ENV NODE_ENV=production
+ENV BUN_COMPILE_TARGET=bun-linux-x64-musl
+RUN bunx svelte-kit sync && bun run build \
+  && sed -i 's/import\.meta\.dir/process.cwd()/g' build/handler.js \
+  && bun build --compile --minify --sourcemap --target "$BUN_COMPILE_TARGET" ./build/index.js --outfile ./build/ez-svelte-app
+
+# Musl runtime libraries required by the compiled binary on scratch.
+FROM alpine:3.20 AS musl
+RUN apk add --no-cache libstdc++ libgcc
+
+FROM scratch
+
+COPY --from=musl /lib/ld-musl-x86_64.so.1 /lib/
+COPY --from=musl /lib/libc.musl-x86_64.so.1 /lib/
+COPY --from=musl /usr/lib/libstdc++.so.6 /usr/lib/libstdc++.so.6
+COPY --from=musl /usr/lib/libstdc++.so.6.0.32 /usr/lib/libstdc++.so.6.0.32
+COPY --from=musl /usr/lib/libgcc_s.so.1 /usr/lib/libgcc_s.so.1
+COPY --from=builder /app/build/ez-svelte-app /ez-svelte-app
+COPY --from=builder /app/build/client /client
+
+# svelte-adapter-bun runtime configuration — override at deploy time.
+# https://github.com/gornostay25/svelte-adapter-bun#environment-variables
+# Also supported: SOCKET_PATH, ADDRESS_HEADER, PROTOCOL_HEADER, HOST_HEADER, PORT_HEADER
+ENV NODE_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=3000 \
+    ORIGIN=http://localhost:3000 \
+    XFF_DEPTH=1 \
+    BODY_SIZE_LIMIT=512K \
+    IDLE_TIMEOUT=10
+
+EXPOSE 3000
+
+WORKDIR /
+ENTRYPOINT ["/ez-svelte-app"]

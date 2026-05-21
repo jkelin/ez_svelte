@@ -15,52 +15,51 @@ A drawer component for Svelte.
   import { cubicInOut } from "svelte/easing";
   const data = [
     {
-      goal: 400,
+      goal: 400
     },
     {
-      goal: 300,
+      goal: 300
     },
     {
-      goal: 200,
+      goal: 200
     },
     {
-      goal: 300,
+      goal: 300
     },
     {
-      goal: 200,
+      goal: 200
     },
     {
-      goal: 278,
+      goal: 278
     },
     {
-      goal: 189,
+      goal: 189
     },
     {
-      goal: 239,
+      goal: 239
     },
     {
-      goal: 300,
+      goal: 300
     },
     {
-      goal: 200,
+      goal: 200
     },
     {
-      goal: 278,
+      goal: 278
     },
     {
-      goal: 189,
+      goal: 189
     },
     {
-      goal: 349,
-    },
-  ];
+      goal: 349
+    }
+ ];
   let goal = $state(350);
   function handleClick(adjustment: number) {
     goal = Math.max(200, Math.min(400, goal + adjustment));
   }
   let context = $state<ChartContextValue>();
 </script>
-
 <Drawer.Root>
   <Drawer.Trigger class={buttonVariants({ variant: "outline" })}
     >Open Drawer</Drawer.Trigger
@@ -87,7 +86,7 @@ A drawer component for Svelte.
             <div class="text-7xl font-bold tracking-tighter">
               {goal}
             </div>
-            <div class="text-[0.70rem] text-muted-foreground uppercase">
+            <div class="text-muted-foreground text-[0.70rem] uppercase">
               Calories/day
             </div>
           </div>
@@ -126,14 +125,14 @@ A drawer component for Svelte.
                     height: {
                       type: "tween",
                       duration: 500,
-                      easing: cubicInOut,
+                      easing: cubicInOut
                     },
-                    y: { type: "tween", duration: 500, easing: cubicInOut },
+                    y: { type: "tween", duration: 500, easing: cubicInOut }
                   },
                   fill: "var(--color-foreground)",
-                  fillOpacity: 0.9,
+                  fillOpacity: 0.9
                 },
-                highlight: { area: { fill: "none" } },
+                highlight: { area: { fill: "none" } }
               }}
             />
           </div>
@@ -210,7 +209,6 @@ You can combine the `Dialog` and `Drawer` components to create a responsive dial
   const isDesktop = new MediaQuery("(min-width: 768px)");
   const id = $props.id();
 </script>
-
 {#if isDesktop.current}
   <Dialog.Root bind:open>
     <Dialog.Trigger class={buttonVariants({ variant: "outline" })}

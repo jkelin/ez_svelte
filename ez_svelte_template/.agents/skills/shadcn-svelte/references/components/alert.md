@@ -9,7 +9,6 @@ Displays a callout for user attention.
   import AlertCircleIcon from "@lucide/svelte/icons/alert-circle";
   import PopcornIcon from "@lucide/svelte/icons/popcorn";
 </script>
-
 <div class="grid w-full max-w-xl items-start gap-4">
   <Alert.Root>
     <CheckCircle2Icon />

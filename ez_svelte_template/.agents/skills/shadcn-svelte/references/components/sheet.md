@@ -14,7 +14,6 @@ Extends the Dialog component to display content that complements the main conten
   import { Input } from "$lib/components/ui/input/index.js";
   import { Label } from "$lib/components/ui/label/index.js";
 </script>
-
 <Sheet.Root>
   <Sheet.Trigger class={buttonVariants({ variant: "outline" })}
     >Open</Sheet.Trigger

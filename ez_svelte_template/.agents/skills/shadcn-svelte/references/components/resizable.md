@@ -10,7 +10,6 @@ Accessible resizable panel groups and layouts with keyboard support.
 <script lang="ts">
   import * as Resizable from "$lib/components/ui/resizable/index.js";
 </script>
-
 <Resizable.PaneGroup direction="horizontal" class="max-w-md rounded-lg border">
   <Resizable.Pane defaultSize={50}>
     <div class="flex h-[200px] items-center justify-center p-6">
@@ -80,7 +79,6 @@ Use the `direction` prop to set the direction of the resizable panels.
 <script lang="ts">
   import * as Resizable from "$lib/components/ui/resizable/index.js";
 </script>
-
 <Resizable.PaneGroup
   direction="vertical"
   class="min-h-[200px] max-w-md rounded-lg border"
@@ -103,7 +101,6 @@ Use the `direction` prop to set the direction of the resizable panels.
 <script lang="ts">
   import * as Resizable from "$lib/components/ui/resizable/index.js";
 </script>
-
 <Resizable.PaneGroup direction="vertical">
   <Resizable.Pane>One</Resizable.Pane>
   <Resizable.Handle />
@@ -119,7 +116,6 @@ You can set or hide the handle by using the `withHandle` prop on the `ResizableH
 <script lang="ts">
   import * as Resizable from "$lib/components/ui/resizable/index.js";
 </script>
-
 <Resizable.PaneGroup
   direction="horizontal"
   class="min-h-[200px] max-w-md rounded-lg border"
@@ -142,7 +138,6 @@ You can set or hide the handle by using the `withHandle` prop on the `ResizableH
 <script lang="ts">
   import * as Resizable from "$lib/components/ui/resizable/index.js";
 </script>
-
 <Resizable.PaneGroup direction="vertical">
   <Resizable.Pane>One</Resizable.Pane>
   <Resizable.Handle withHandle />

@@ -1,0 +1,16 @@
+node_modules
+.svelte-kit
+build
+coverage
+storybook-static
+.husky
+.git
+*.md
+.agents
+.storybook
+**/*.stories.svelte
+**/*.test.ts
+vitest.config.ts
+eslint.config.ts
+.prettierignore
+.prettierrc

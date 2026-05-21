@@ -12,7 +12,6 @@ A calendar component that allows users to select dates.
   import { Calendar } from "$lib/components/ui/calendar/index.js";
   let value = today(getLocalTimeZone());
 </script>
-
 <Calendar
   type="single"
   bind:value
@@ -61,7 +60,6 @@ You can use the `<Calendar />` component to build a date picker. See the [Date P
   import { CalendarDate } from "@internationalized/date";
   let value = $state<CalendarDate | undefined>(new CalendarDate(2025, 6, 12));
 </script>
-
 <Calendar
   type="single"
   bind:value
@@ -85,24 +83,23 @@ You can use the `<Calendar />` component to build a date picker. See the [Date P
   const dropdownOptions = [
     {
       label: "Month and Year",
-      value: "dropdown",
+      value: "dropdown"
     },
     {
       label: "Month Only",
-      value: "dropdown-months",
+      value: "dropdown-months"
     },
     {
       label: "Year Only",
-      value: "dropdown-years",
-    },
-  ];
+      value: "dropdown-years"
+    }
+ ];
   const selectedDropdown = $derived(
     dropdownOptions.find((option) => option.value === dropdown)?.label ??
-      "Dropdown",
+      "Dropdown"
   );
   const id = $props.id();
 </script>
-
 <div class="flex flex-col gap-4">
   <Calendar
     type="single"
@@ -113,7 +110,7 @@ You can use the `<Calendar />` component to build a date picker. See the [Date P
   <div class="flex flex-col gap-3">
     <Label for="{id}-dropdown" class="px-1">Dropdown</Label>
     <Select.Root type="single" bind:value={dropdown}>
-      <Select.Trigger id="{id}-dropdown" size="sm" class="w-full bg-background">
+      <Select.Trigger id="{id}-dropdown" size="sm" class="bg-background w-full">
         {selectedDropdown}
       </Select.Trigger>
       <Select.Content align="center">
@@ -138,13 +135,12 @@ You can use the `<Calendar />` component to build a date picker. See the [Date P
   import {
     getLocalTimeZone,
     today,
-    type CalendarDate,
+    type CalendarDate
   } from "@internationalized/date";
   const id = $props.id();
   let open = $state(false);
   let value = $state<CalendarDate | undefined>();
 </script>
-
 <div class="flex flex-col gap-3">
   <Label for="{id}-date" class="px-1">Date of birth</Label>
   <Popover.Root bind:open>
@@ -193,7 +189,6 @@ You can use the `<Calendar />` component to build a date picker. See the [Date P
   let open = $state(false);
   let value = $state<CalendarDate | undefined>();
 </script>
-
 <div class="flex gap-4">
   <div class="flex flex-col gap-3">
     <Label for="{id}-date" class="px-1">Date</Label>
@@ -231,7 +226,7 @@ You can use the `<Calendar />` component to build a date picker. See the [Date P
       id="{id}-time"
       step="1"
       value="10:30:00"
-      class="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+      class="bg-background appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
     />
   </div>
 </div>
@@ -253,7 +248,7 @@ This component uses the `chrono-node` library to parse natural language dates.
   import {
     CalendarDate,
     getLocalTimeZone,
-    type DateValue,
+    type DateValue
   } from "@internationalized/date";
   import { untrack } from "svelte";
   function formatDate(date: DateValue | undefined) {
@@ -261,7 +256,7 @@ This component uses the `chrono-node` library to parse natural language dates.
     return date.toDate(getLocalTimeZone()).toLocaleDateString("en-US", {
       day: "2-digit",
       month: "long",
-      year: "numeric",
+      year: "numeric"
     });
   }
   const id = $props.id();
@@ -274,13 +269,12 @@ This component uses the `chrono-node` library to parse natural language dates.
         return new CalendarDate(
           date.getFullYear(),
           date.getMonth() + 1,
-          date.getDate(),
+          date.getDate()
         );
       return undefined;
-    }),
+    })
   );
 </script>
-
 <div class="flex flex-col gap-3">
   <Label for="{id}-date" class="px-1">Schedule Date</Label>
   <div class="relative flex gap-2">
@@ -295,7 +289,7 @@ This component uses the `chrono-node` library to parse natural language dates.
             value = new CalendarDate(
               date.getFullYear(),
               date.getMonth() + 1,
-              date.getDate(),
+              date.getDate()
             );
           }
         }
@@ -335,7 +329,7 @@ This component uses the `chrono-node` library to parse natural language dates.
       </Popover.Content>
     </Popover.Root>
   </div>
-  <div class="px-1 text-sm text-muted-foreground">
+  <div class="text-muted-foreground px-1 text-sm">
     Your post will be published on
     <span class="font-medium">{formatDate(value)}</span>.
   </div>

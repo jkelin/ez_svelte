@@ -7,7 +7,6 @@ An indicator that can be used to show a loading state.
   import { Spinner } from "$lib/components/ui/spinner/index.js";
   import * as Item from "$lib/components/ui/item/index.js";
 </script>
-
 <div class="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]">
   <Item.Root variant="muted">
     <Item.Media>
@@ -61,7 +60,6 @@ You can replace the default spinner icon with any other icon by editing the `Spi
   type Props = ComponentProps<typeof LoaderIcon>;
   let { class: className, ...restProps }: Props = $props();
 </script>
-
 <LoaderIcon
   role="status"
   aria-label="Loading"
@@ -80,7 +78,6 @@ Use the `size-*` utility class to change the size of the spinner.
 <script lang="ts">
   import { Spinner } from "$lib/components/ui/spinner/index.js";
 </script>
-
 <div class="flex items-center gap-6">
   <Spinner class="size-3" />
   <Spinner class="size-4" />
@@ -97,7 +94,6 @@ Use the `text-*` utility class to change the color of the spinner.
 <script lang="ts">
   import { Spinner } from "$lib/components/ui/spinner/index.js";
 </script>
-
 <div class="flex items-center gap-6">
   <Spinner class="size-6 text-red-500" />
   <Spinner class="size-6 text-green-500" />
@@ -116,7 +112,6 @@ Add a spinner to a button to indicate a loading state. The `<Button />` will han
   import { Button } from "$lib/components/ui/button/index.js";
   import { Spinner } from "$lib/components/ui/spinner/index.js";
 </script>
-
 <div class="flex flex-col items-center gap-4">
   <Button disabled size="sm">
     <Spinner />
@@ -142,7 +137,6 @@ You can also use a spinner inside a badge.
   import { Badge } from "$lib/components/ui/badge/index.js";
   import { Spinner } from "$lib/components/ui/spinner/index.js";
 </script>
-
 <div class="flex items-center gap-2">
   <Badge>
     <Spinner />
@@ -169,7 +163,6 @@ Input Group can have spinners inside `<InputGroup.Addon>`.
   import { Spinner } from "$lib/components/ui/spinner/index.js";
   import ArrowUpIcon from "@lucide/svelte/icons/arrow-up";
 </script>
-
 <div class="flex w-full max-w-md flex-col gap-4">
   <InputGroup.Root>
     <InputGroup.Input placeholder="Send a message..." disabled />
@@ -198,7 +191,6 @@ Input Group can have spinners inside `<InputGroup.Addon>`.
   import { Spinner } from "$lib/components/ui/spinner/index.js";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Empty.Root class="w-full border md:p-6">
   <Empty.Header>
     <Empty.Media variant="icon">
@@ -226,7 +218,6 @@ Use the spinner inside `<Item.Media>` to indicate a loading state.
   import { Button } from "$lib/components/ui/button/index.js";
   import { Progress } from "$lib/components/ui/progress/index.js";
 </script>
-
 <div class="flex w-full max-w-md flex-col gap-4 [--radius:1rem]">
   <Item.Root variant="outline">
     <Item.Media variant="icon">

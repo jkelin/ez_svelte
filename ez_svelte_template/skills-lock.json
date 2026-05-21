@@ -1,19 +1,12 @@
 {
   "version": 1,
   "skills": {
-    "lucide-icons": {
-      "source": "bighardperson/computer-science-skills-collection",
-      "ref": "main",
-      "sourceType": "github",
-      "skillPath": "skills/lucide-icons/SKILL.md",
-      "computedHash": "640008ce430e28b9bec8c07b9fdf801a4470752396cecc0baef1eb7e326bf581"
-    },
     "shadcn-svelte": {
       "source": "antstanley/shadcn-svelte-skill",
       "ref": "main",
       "sourceType": "github",
       "skillPath": "shadcn-svelte/SKILL.md",
-      "computedHash": "c5fd3493b5633aa739752cae36d7d6bb9f7df85093958114710060c40c801ed0"
+      "computedHash": "49c05564c35311177bb97d4ded920fcaa2c5f11c13e6b5a85ae9910281bcb7b5"
     },
     "svelte-core-bestpractices": {
       "source": "sveltejs/ai-tools",

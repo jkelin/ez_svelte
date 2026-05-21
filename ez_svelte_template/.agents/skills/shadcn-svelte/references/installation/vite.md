@@ -30,7 +30,7 @@ tsconfig.json
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
-  ],
+ ],
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
@@ -128,6 +128,5 @@ The command above will add the `Button` component to your project. You can then 
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button>Click me</Button>
 ```

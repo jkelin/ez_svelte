@@ -22,7 +22,7 @@ registry-item.json
       "path": "registry/hello-world/use-hello-world.svelte.ts",
       "type": "registry:hook"
     }
-  ],
+ ],
   "cssVars": {
     "theme": {
       "font-heading": "Poppins, sans-serif"
@@ -105,17 +105,17 @@ registry-item.json
 
 The following types are supported:
 
-| Type                 | Description                                      |
-| -------------------- | ------------------------------------------------ |
-| `registry:block`     | Use for complex components with multiple files.  |
-| `registry:component` | Use for simple components.                       |
-| `registry:lib`       | Use for lib and utils.                           |
-| `registry:hook`      | Use for hooks.                                   |
-| `registry:ui`        | Use for UI components and single-file primitives |
-| `registry:page`      | Use for page or file-based routes.               |
-| `registry:file`      | Use for miscellaneous files.                     |
-| `registry:style`     | Use for registry styles. eg. `new-york`          |
-| `registry:theme`     | Use for themes.                                  |
+| Type                               | Description                                           |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `registry:block`     | Use for complex components with multiple files.       |
+| `registry:component` | Use for simple components.                            |
+| `registry:lib`       | Use for lib and utils.                                |
+| `registry:hook`      | Use for hooks.                                        |
+| `registry:ui`        | Use for UI components and single-file primitives      |
+| `registry:page`      | Use for page or file-based routes.                    |
+| `registry:file`      | Use for miscellaneous files.                          |
+| `registry:style`     | Use for registry styles. eg. `new-york` |
+| `registry:theme`     | Use for themes.                         |
 
 ### author
 
@@ -243,7 +243,7 @@ registry-item.json
       "type": "registry:file",
       "target": ".env"
     }
-  ]
+ ]
 }
 ```
 

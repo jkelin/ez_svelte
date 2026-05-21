@@ -11,7 +11,6 @@ A popup that displays information related to an element when the element receive
   import { buttonVariants } from "../ui/button/index.js";
   import * as Tooltip from "$lib/components/ui/tooltip/index.js";
 </script>
-
 <Tooltip.Provider>
   <Tooltip.Root>
     <Tooltip.Trigger class={buttonVariants({ variant: "outline" })}
@@ -63,7 +62,6 @@ Then use tooltips anywhere in your app:
 <script lang="ts">
   import * as Tooltip from "$lib/components/ui/tooltip/index.js";
 </script>
-
 <Tooltip.Root>
   <Tooltip.Trigger>Hover</Tooltip.Trigger>
   <Tooltip.Content>
@@ -77,10 +75,11 @@ Then use tooltips anywhere in your app:
 You can nest providers to create groups with different settings. Tooltips use the closest ancestor provider. This is useful when you want instant tooltips in specific areas:
 
 ```svelte
-<Tooltip.Provider delayDuration={0}></Tooltip.Provider>
+<Tooltip.Provider delayDuration={0}>
+</Tooltip.Provider>
 ```
 
----
+***
 
 ## Changelog
 

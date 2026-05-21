@@ -6,6 +6,7 @@ import { join } from "node:path";
 
 import {
   copyTemplate,
+  deriveExecutableName,
   derivePackageName,
   initializeProject,
   parseFolderArg,
@@ -52,6 +53,14 @@ describe("derivePackageName", () => {
   });
 });
 
+describe("deriveExecutableName", () => {
+  test("sanitizes package names for executable filenames", () => {
+    expect(deriveExecutableName("my-app")).toBe("my-app");
+    expect(deriveExecutableName("My App")).toBe("my-app");
+    expect(deriveExecutableName("---")).toBe("ez-svelte-app");
+  });
+});
+
 describe("initializeProject", () => {
   test("copies template files and rewrites package.json name", async () => {
     const parent = await makeTempParent("ez-svelte-unit-");
@@ -74,6 +83,14 @@ describe("initializeProject", () => {
 
     expect(pkg.name).toBe("unit-test-app");
     expect(pkg["bun-create"]).toBeUndefined();
+
+    const dockerfile = await readFile(
+      join(projectDir, "Dockerfile.executable"),
+      "utf8",
+    );
+    expect(dockerfile).toContain("./build/unit-test-app");
+    expect(dockerfile).toContain('ENTRYPOINT ["/unit-test-app"]');
+    expect(dockerfile).not.toContain("ez-svelte-app");
   });
 
   test("refuses to initialize into a non-empty directory", async () => {

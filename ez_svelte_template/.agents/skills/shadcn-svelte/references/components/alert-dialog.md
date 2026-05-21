@@ -11,7 +11,6 @@ A modal dialog that interrupts the user with important content and expects a res
   import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
   import { buttonVariants } from "$lib/components/ui/button/index.js";
 </script>
-
 <AlertDialog.Root>
   <AlertDialog.Trigger class={buttonVariants({ variant: "outline" })}>
     Show Dialog

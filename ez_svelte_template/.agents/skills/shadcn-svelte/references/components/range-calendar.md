@@ -14,10 +14,9 @@ A calendar component that allows users to select a range of dates.
   const end = start.add({ days: 7 });
   let value = $state({
     start,
-    end,
+    end
   });
 </script>
-
 <RangeCalendar bind:value class="rounded-md border" />
 ```
 

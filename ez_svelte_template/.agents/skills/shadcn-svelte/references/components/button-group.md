@@ -18,7 +18,6 @@ A container that groups related buttons together with consistent styling.
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
   let label = $state("personal");
 </script>
-
 <ButtonGroup.Root>
   <ButtonGroup.Root class="hidden sm:flex">
     <Button variant="outline" size="icon-sm" aria-label="Go Back">
@@ -162,7 +161,6 @@ Set the `orientation` prop to change the button group layout.
   import { Button } from "$lib/components/ui/button/index.js";
   import * as ButtonGroup from "$lib/components/ui/button-group/index.js";
 </script>
-
 <ButtonGroup.Root
   orientation="vertical"
   aria-label="Media controls"
@@ -187,7 +185,6 @@ Control the size of buttons using the `size` prop on individual buttons.
   import { Button } from "$lib/components/ui/button/index.js";
   import * as ButtonGroup from "$lib/components/ui/button-group/index.js";
 </script>
-
 <div class="flex flex-col items-start gap-8">
   <ButtonGroup.Root>
     <Button variant="outline" size="sm">Small</Button>
@@ -227,7 +224,6 @@ Nest `ButtonGroup` components to create button groups with spacing.
   import { Button } from "$lib/components/ui/button/index.js";
   import * as ButtonGroup from "$lib/components/ui/button-group/index.js";
 </script>
-
 <ButtonGroup.Root>
   <ButtonGroup.Root>
     <Button variant="outline" size="sm">1</Button>
@@ -258,7 +254,6 @@ Buttons with variant `outline` do not need a separator since they have a border.
   import { Button } from "$lib/components/ui/button/index.js";
   import * as ButtonGroup from "$lib/components/ui/button-group/index.js";
 </script>
-
 <ButtonGroup.Root>
   <Button variant="secondary" size="sm">Copy</Button>
   <ButtonGroup.Separator />
@@ -276,7 +271,6 @@ Create a split button group by adding two buttons separated by a `ButtonGroupSep
   import { Button } from "$lib/components/ui/button/index.js";
   import * as ButtonGroup from "$lib/components/ui/button-group/index.js";
 </script>
-
 <ButtonGroup.Root>
   <Button variant="secondary">Button</Button>
   <ButtonGroup.Separator />
@@ -297,7 +291,6 @@ Wrap an `Input` component with buttons.
   import * as ButtonGroup from "$lib/components/ui/button-group/index.js";
   import { Input } from "$lib/components/ui/input/index.js";
 </script>
-
 <ButtonGroup.Root>
   <Input placeholder="Search..." />
   <Button variant="outline" size="icon" aria-label="Search">
@@ -320,7 +313,6 @@ Wrap an `InputGroup` component to create complex input layouts.
   import * as Tooltip from "$lib/components/ui/tooltip/index.js";
   let voiceEnabled = $state(false);
 </script>
-
 <ButtonGroup.Root class="[--radius:9999rem]">
   <ButtonGroup.Root>
     <Button variant="outline" size="icon">
@@ -377,7 +369,6 @@ Create a split button group with a `DropdownMenu` component.
   import * as ButtonGroup from "$lib/components/ui/button-group/index.js";
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
 </script>
-
 <ButtonGroup.Root>
   <Button variant="outline">Follow</Button>
   <DropdownMenu.Root>
@@ -441,20 +432,19 @@ Pair with a `Select` component.
   const CURRENCIES = [
     {
       value: "$",
-      label: "US Dollar",
+      label: "US Dollar"
     },
     {
       value: "",
-      label: "Euro",
+      label: "Euro"
     },
     {
       value: "",
-      label: "British Pound",
-    },
-  ];
+      label: "British Pound"
+    }
+ ];
   let currency = $state("$");
 </script>
-
 <ButtonGroup.Root>
   <ButtonGroup.Root>
     <Select.Root type="single" bind:value={currency}>
@@ -494,7 +484,6 @@ Use with a `Popover` component.
   import { Separator } from "$lib/components/ui/separator/index.js";
   import { Textarea } from "$lib/components/ui/textarea/index.js";
 </script>
-
 <ButtonGroup.Root>
   <Button variant="outline" size="sm">
     <Bot />

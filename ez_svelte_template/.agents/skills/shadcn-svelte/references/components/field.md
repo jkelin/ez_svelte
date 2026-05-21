@@ -13,7 +13,6 @@ Combine labels, controls, and help text to compose accessible form fields and gr
   let month = $state<string>();
   let year = $state<string>();
 </script>
-
 <div class="w-full max-w-md">
   <form>
     <Field.Group>
@@ -168,7 +167,8 @@ bun x shadcn-svelte@latest add field
     <Field.Field>
       <Field.Label for="name">Full name</Field.Label>
       <Input id="name" autoComplete="off" placeholder="Evil Rabbit" />
-      <Field.Description>This appears on invoices and emails.</Field.Description
+      <Field.Description
+        >This appears on invoices and emails.</Field.Description
       >
     </Field.Field>
     <Field.Field>
@@ -209,7 +209,6 @@ The `Field` family is designed for composing accessible forms. A typical field i
   import * as Field from "$lib/components/ui/field/index.js";
   import { Input } from "$lib/components/ui/input/index.js";
 </script>
-
 <div class="w-full max-w-md">
   <Field.Set>
     <Field.Group>
@@ -239,7 +238,6 @@ The `Field` family is designed for composing accessible forms. A typical field i
   import * as Field from "$lib/components/ui/field/index.js";
   import { Textarea } from "$lib/components/ui/textarea/index.js";
 </script>
-
 <div class="w-full max-w-md">
   <Field.Set>
     <Field.Group>
@@ -274,14 +272,13 @@ The `Field` family is designed for composing accessible forms. A typical field i
     { value: "support", label: "Customer Support" },
     { value: "hr", label: "Human Resources" },
     { value: "finance", label: "Finance" },
-    { value: "operations", label: "Operations" },
-  ];
+    { value: "operations", label: "Operations" }
+ ];
   const departmentLabel = $derived(
     departments.find((d) => d.value === department)?.label ??
-      "Choose department",
+      "Choose department"
   );
 </script>
-
 <div class="w-full max-w-md">
   <Field.Field>
     <Field.Label for="department">Department</Field.Label>
@@ -310,7 +307,6 @@ The `Field` family is designed for composing accessible forms. A typical field i
   import { Slider } from "$lib/components/ui/slider/index.js";
   let value = $state([200, 800]);
 </script>
-
 <div class="w-full max-w-md">
   <Field.Field>
     <Field.Label>Price Range</Field.Label>
@@ -341,7 +337,6 @@ The `Field` family is designed for composing accessible forms. A typical field i
   import * as Field from "$lib/components/ui/field/index.js";
   import { Input } from "$lib/components/ui/input/index.js";
 </script>
-
 <div class="w-full max-w-md space-y-6">
   <Field.Set>
     <Field.Legend>Address Information</Field.Legend>
@@ -375,7 +370,6 @@ The `Field` family is designed for composing accessible forms. A typical field i
   import * as Field from "$lib/components/ui/field/index.js";
   import { Checkbox } from "$lib/components/ui/checkbox/index.js";
 </script>
-
 <div class="w-full max-w-md">
   <Field.Group>
     <Field.Set>
@@ -443,7 +437,6 @@ The `Field` family is designed for composing accessible forms. A typical field i
   import * as RadioGroup from "$lib/components/ui/radio-group/index.js";
   let plan = $state("monthly");
 </script>
-
 <div class="w-full max-w-md">
   <Field.Set>
     <Field.Label>Subscription Plan</Field.Label>
@@ -481,7 +474,6 @@ The `Field` family is designed for composing accessible forms. A typical field i
   import * as Field from "$lib/components/ui/field/index.js";
   import { Switch } from "$lib/components/ui/switch/index.js";
 </script>
-
 <div class="w-full max-w-md">
   <Field.Field orientation="horizontal">
     <Field.Content>
@@ -506,7 +498,6 @@ Wrap `Field` components inside `FieldLabel` to create selectable field groups. T
   import * as RadioGroup from "$lib/components/ui/radio-group/index.js";
   let computeEnvironment = $state("kubernetes");
 </script>
-
 <div class="w-full max-w-md">
   <Field.Group>
     <Field.Set>
@@ -554,7 +545,6 @@ Stack `Field` components with `Field.Group`. Add `Field.Separator` to divide the
   import * as Field from "$lib/components/ui/field/index.js";
   import { Checkbox } from "$lib/components/ui/checkbox/index.js";
 </script>
-
 <div class="w-full max-w-md">
   <Field.Group>
     <Field.Set>
@@ -611,7 +601,6 @@ Stack `Field` components with `Field.Group`. Add `Field.Separator` to divide the
   import { Input } from "$lib/components/ui/input/index.js";
   import { Textarea } from "$lib/components/ui/textarea/index.js";
 </script>
-
 <div class="w-full max-w-4xl">
   <form>
     <Field.Set>

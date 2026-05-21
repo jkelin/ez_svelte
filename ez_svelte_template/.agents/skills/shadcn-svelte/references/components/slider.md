@@ -11,7 +11,6 @@ An input where the user selects a value from within a given range.
   import { Slider } from "$lib/components/ui/slider/index.js";
   let value = $state(50);
 </script>
-
 <Slider type="single" bind:value max={100} step={1} class="max-w-[70%]" />
 ```
 

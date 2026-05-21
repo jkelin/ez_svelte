@@ -9,7 +9,6 @@ Use the Empty component to display a empty state.
   import FolderCodeIcon from "@tabler/icons-svelte/icons/folder-code";
   import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
 </script>
-
 <Empty.Root>
   <Empty.Header>
     <Empty.Media variant="icon">
@@ -85,7 +84,6 @@ Use the `border` utility class to create a outline empty state.
   import { Button } from "$lib/components/ui/button/index.js";
   import CloudIcon from "@tabler/icons-svelte/icons/cloud";
 </script>
-
 <Empty.Root class="border border-dashed">
   <Empty.Header>
     <Empty.Media variant="icon">
@@ -113,9 +111,8 @@ Use the `bg-*` and `bg-gradient-*` utilities to add a background to the empty st
   import BellIcon from "@tabler/icons-svelte/icons/bell";
   import RefreshCcwIcon from "@lucide/svelte/icons/refresh-ccw";
 </script>
-
 <Empty.Root
-  class="h-full bg-gradient-to-b from-muted/50 from-30% to-background"
+  class="from-muted/50 to-background h-full bg-gradient-to-b from-30%"
 >
   <Empty.Header>
     <Empty.Media variant="icon">
@@ -145,7 +142,6 @@ Use the `EmptyMedia` component to display an avatar in the empty state.
   import { Button } from "$lib/components/ui/button/index.js";
   import * as Avatar from "$lib/components/ui/avatar/index.js";
 </script>
-
 <Empty.Root>
   <Empty.Header>
     <Empty.Media variant="default">
@@ -177,12 +173,11 @@ Use the `EmptyMedia` component to display an avatar group in the empty state.
   import * as Avatar from "$lib/components/ui/avatar/index.js";
   import PlusIcon from "@lucide/svelte/icons/plus";
 </script>
-
 <Empty.Root class="flex-none border">
   <Empty.Header>
     <Empty.Media>
       <div
-        class="flex -space-x-2 *:size-12 *:ring-2 *:ring-background *:grayscale"
+        class="*:ring-background flex -space-x-2 *:size-12 *:ring-2 *:grayscale"
       >
         <Avatar.Root>
           <Avatar.Image src="https://github.com/shadcn.png" alt="@shadcn" />
@@ -229,11 +224,9 @@ You can add an `InputGroup` component to the `EmptyContent` component.
   import * as Kbd from "$lib/components/ui/kbd/index.js";
   import SearchIcon from "@lucide/svelte/icons/search";
 </script>
-
 <Empty.Root>
   <Empty.Header>
-    <Empty.Title>404 - Not Found</Empty.Title>
-    <Empty.Description>
+    <Empty.Title>404 - Not Found</Empty.Title> <Empty.Description>
       The page you're looking for doesn't exist. Try searching for what you need
       below.
     </Empty.Description>

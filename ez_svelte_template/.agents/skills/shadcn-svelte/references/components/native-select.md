@@ -8,7 +8,6 @@ For a styled select component, see the [Select](https://shadcn-svelte.com/docs/c
 <script lang="ts">
   import * as NativeSelect from "$lib/components/ui/native-select/index.js";
 </script>
-
 <NativeSelect.Root>
   <NativeSelect.Option value="">Select status</NativeSelect.Option>
   <NativeSelect.Option value="todo">Todo</NativeSelect.Option>
@@ -61,7 +60,6 @@ Organize options using `NativeSelect.OptGroup` for better categorization.
 <script lang="ts">
   import * as NativeSelect from "$lib/components/ui/native-select/index.js";
 </script>
-
 <NativeSelect.Root>
   <NativeSelect.Option value="">Select department</NativeSelect.Option>
   <NativeSelect.OptGroup label="Engineering">
@@ -114,7 +112,6 @@ Disable individual options or the entire select component.
 <script lang="ts">
   import * as NativeSelect from "$lib/components/ui/native-select/index.js";
 </script>
-
 <NativeSelect.Root disabled>
   <NativeSelect.Option value="">Select priority</NativeSelect.Option>
   <NativeSelect.Option value="low">Low</NativeSelect.Option>
@@ -132,7 +129,6 @@ Show validation errors with the `aria-invalid` attribute and error styling.
 <script lang="ts">
   import * as NativeSelect from "$lib/components/ui/native-select/index.js";
 </script>
-
 <NativeSelect.Root aria-invalid="true">
   <NativeSelect.Option value="">Select role</NativeSelect.Option>
   <NativeSelect.Option value="admin">Admin</NativeSelect.Option>
@@ -160,8 +156,8 @@ The `NativeSelect` component provides native HTML select functionality with cons
 
 ## Accessibility
 
-- The component maintains all native HTML select accessibility features.
-- Screen readers can navigate through options using arrow keys.
+- The component maintains all native HTML select accessibility features.  
+- Screen readers can navigate through options using arrow keys.  
 - The chevron icon is marked as `aria-hidden="true"` to avoid duplication.
 - Use `aria-label` or `aria-labelledby` for additional context when needed.
 
@@ -179,9 +175,9 @@ The `NativeSelect` component provides native HTML select functionality with cons
 
 The main select component that wraps the native HTML select element.
 
-| Prop    | Type     | Default |
-| ------- | -------- | ------- |
-| `class` | `string` |         |
+| Prop                  | Type            | Default |
+| ------------------------------------------------- | ------------------------------------------- | ------------------------------------------------- |
+| `class` | `string` |  |
 
 All other props are passed through to the underlying `<select>` element.
 
@@ -196,9 +192,9 @@ All other props are passed through to the underlying `<select>` element.
 
 Represents an individual option within the select.
 
-| Prop       | Type      | Default |
-| ---------- | --------- | ------- |
-| `value`    | `string`  |         |
+| Prop                     | Type             | Default        |
+| ---------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------- |
+| `value`    | `string`  |                       |
 | `disabled` | `boolean` | `false` |
 | `class`    | `string`  |         |
 
@@ -213,9 +209,9 @@ All other props are passed through to the underlying `<option>` element.
 
 Groups related options together for better organization.
 
-| Prop       | Type      | Default |
-| ---------- | --------- | ------- |
-| `label`    | `string`  |         |
+| Prop                     | Type             | Default        |
+| ---------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------- |
+| `label`    | `string`  |                       |
 | `disabled` | `boolean` | `false` |
 | `class`    | `string`  |         |
 

@@ -54,7 +54,7 @@ Options:
   -h, --help                 display help for command
 ```
 
----
+***
 
 ## add
 
@@ -90,7 +90,7 @@ Options:
   -h, --help        display help for command
 ```
 
----
+***
 
 ## registry build
 
@@ -123,7 +123,7 @@ Options:
   -h, --help           display help for command
 ```
 
----
+***
 
 ## Outgoing Requests
 

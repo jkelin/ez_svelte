@@ -11,7 +11,6 @@ A set of checkable buttonsknown as radio buttonswhere no more than one of the bu
   import * as RadioGroup from "$lib/components/ui/radio-group/index.js";
   import { Label } from "$lib/components/ui/label/index.js";
 </script>
-
 <RadioGroup.Root value="comfortable">
   <div class="flex items-center space-x-2">
     <RadioGroup.Item value="default" id="r1" />

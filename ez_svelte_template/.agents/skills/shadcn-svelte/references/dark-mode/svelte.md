@@ -30,7 +30,6 @@ src/routes/+layout.svelte
   import { ModeWatcher } from "mode-watcher";
   let { children } = $props();
 </script>
-
 <ModeWatcher />
 {@render children?.()}
 ```
@@ -46,7 +45,6 @@ Place a mode toggle on your site to toggle between light and dark mode.
   import { toggleMode } from "mode-watcher";
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button onclick={toggleMode} variant="outline" size="icon">
   <SunIcon
     class="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 !transition-all dark:scale-0 dark:-rotate-90"
@@ -66,7 +64,6 @@ Place a mode toggle on your site to toggle between light and dark mode.
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
   import { buttonVariants } from "$lib/components/ui/button/index.js";
 </script>
-
 <DropdownMenu.Root>
   <DropdownMenu.Trigger
     class={buttonVariants({ variant: "outline", size: "icon" })}

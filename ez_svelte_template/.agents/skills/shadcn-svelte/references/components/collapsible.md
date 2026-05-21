@@ -12,7 +12,6 @@ An interactive component which expands/collapses a panel.
   import * as Collapsible from "$lib/components/ui/collapsible/index.js";
   import { buttonVariants } from "$lib/components/ui/button/index.js";
 </script>
-
 <Collapsible.Root class="w-[350px] space-y-2">
   <div class="flex items-center justify-between space-x-4 px-4">
     <h4 class="text-sm font-semibold">@huntabyte starred 3 repositories</h4>

@@ -8,18 +8,18 @@ Forms are tricky. They are one of the most common things you'll build in a web a
 
 Well-designed HTML forms are:
 
-- Well-structured and semantically correct.
-- Easy to use and navigate (keyboard).
-- Accessible with ARIA attributes and proper labels.
-- Has support for client and server side validation.
+- Well-structured and semantically correct.  
+- Easy to use and navigate (keyboard).  
+- Accessible with ARIA attributes and proper labels.  
+- Has support for client and server side validation.  
 - Well-styled and consistent with the rest of the application. In this guide, we will take a look at building forms with [formsnap](https://formsnap.dev), [sveltekit-superforms](https://superforms.rocks) and [zod](https://zod.dev).
 
 ## Features
 
 The `Form` components offered by `shadcn-svelte` are wrappers around `formsnap` & `sveltekit-superforms` which provide a few things:
 
-- Composable components for building forms.
-- Form field components for scoping form state.
+- Composable components for building forms.  
+- Form field components for scoping form state.  
 - Form validation using [Zod](https://zod.dev)
   or any other validation library supported by
   [Superforms](https://superforms.rocks)
@@ -137,7 +137,6 @@ src/routes/settings/settings-form.svelte
   });
   const { form: formData, enhance } = form;
 </script>
-
 <form method="POST" use:enhance>
   <Form.Field {form} name="username">
     <Form.Control>
@@ -167,7 +166,6 @@ src/routes/settings/+page.svelte
   import SettingsForm from "./settings-form.svelte";
   let { data }: { data: PageData } = $props();
 </script>
-
 <SettingsForm {data} />
 ```
 
@@ -209,10 +207,9 @@ That's it. You now have a fully accessible form that is type-safe and has client
 <script lang="ts" module>
   import { z } from "zod/v4";
   const formSchema = z.object({
-    username: z.string().min(2).max(50),
+    username: z.string().min(2).max(50)
   });
 </script>
-
 <script lang="ts">
   import { defaults, superForm } from "sveltekit-superforms";
   import { zod4 } from "sveltekit-superforms/adapters";
@@ -228,11 +225,10 @@ That's it. You now have a fully accessible form that is type-safe and has client
       } else {
         toast.error("Please fix the errors in the form.");
       }
-    },
+    }
   });
   const { form: formData, enhance } = form;
 </script>
-
 <form method="POST" class="w-2/3 space-y-6" use:enhance>
   <Form.Field {form} name="username">
     <Form.Control>
@@ -256,10 +252,10 @@ Be sure to check out the [Formsnap](https://formsnap.dev) and [Superforms](https
 
 See the following links for more examples on how to use the other `Form` components:
 
-- [Checkbox](https://shadcn-svelte.com/docs/components/checkbox#form)
-- [Date Picker](https://shadcn-svelte.com/docs/components/date-picker#form)
-- [Input](https://shadcn-svelte.com/docs/components/input#form)
-- [Radio Group](https://shadcn-svelte.com/docs/components/radio-group#form)
-- [Select](https://shadcn-svelte.com/docs/components/select#form)
-- [Switch](https://shadcn-svelte.com/docs/components/switch#form)
+- [Checkbox](https://shadcn-svelte.com/docs/components/checkbox#form)  
+- [Date Picker](https://shadcn-svelte.com/docs/components/date-picker#form)  
+- [Input](https://shadcn-svelte.com/docs/components/input#form)  
+- [Radio Group](https://shadcn-svelte.com/docs/components/radio-group#form)  
+- [Select](https://shadcn-svelte.com/docs/components/select#form)  
+- [Switch](https://shadcn-svelte.com/docs/components/switch#form)  
 - [Textarea](https://shadcn-svelte.com/docs/components/textarea#form)

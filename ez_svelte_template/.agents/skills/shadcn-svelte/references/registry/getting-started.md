@@ -27,7 +27,7 @@ registry.json
   "homepage": "https://acme.com",
   "items": [
     // ...
-  ]
+ ]
 }
 ```
 
@@ -45,7 +45,6 @@ registry/hello-world/hello-world.svelte
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";
 </script>
-
 <Button>Hello World</Button>
 ```
 
@@ -87,7 +86,7 @@ registry.json
           "path": "./src/lib/hello-world/hello-world.svelte",
           "type": "registry:component"
         }
-      ]
+     ]
     }
   ]
 }

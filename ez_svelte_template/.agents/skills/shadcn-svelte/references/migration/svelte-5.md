@@ -12,14 +12,18 @@ Once you've completed this guide and you're comfortable everything is working, y
 
 ## Prerequisites
 
-1.  Ensure you have read up on the changes from Svelte 4 to Svelte 5. Svelte provides a comprehensive guide for this on their
-    [website](https://svelte.dev/docs/svelte/v5-migration-guide)
-    .
-2.  Commit any pending changes to your repository.
-3.  Determine which of your components have custom behavior/styles so that you can reimplement those after updating.
-4.  Use
-    [`sv-migrate`](https://svelte.dev/docs/cli/sv-migrate)
-    to help you migrate your project to Svelte 5.
+1. 
+   Ensure you have read up on the changes from Svelte 4 to Svelte 5. Svelte provides a comprehensive guide for this on their
+   [website](https://svelte.dev/docs/svelte/v5-migration-guide)
+   .
+2. 
+   Commit any pending changes to your repository.
+3. 
+   Determine which of your components have custom behavior/styles so that you can reimplement those after updating.
+4. 
+   Use
+   [`sv-migrate`](https://svelte.dev/docs/cli/sv-migrate)
+   to help you migrate your project to Svelte 5.
 
 ## Update Configs
 
@@ -195,7 +199,7 @@ bun install bits-ui@latest svelte-sonner@latest @lucide/svelte@latest paneforge@
 
 ### Start Migrating Components
 
-Now you're ready to begin updating your components to their new versions. The CLI doesn't actually _update_ your components, it simply replaces them with the new versions, so be sure to commit your changes before running the CLI.
+Now you're ready to begin updating your components to their new versions. The CLI doesn't actually *update* your components, it simply replaces them with the new versions, so be sure to commit your changes before running the CLI.
 
 ```bash
 git add .

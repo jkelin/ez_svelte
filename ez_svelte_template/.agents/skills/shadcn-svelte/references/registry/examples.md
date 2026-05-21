@@ -26,7 +26,7 @@ example-style.json
     "login-01",
     "calendar",
     "https://example.com/r/editor.json"
-  ],
+ ],
   "cssVars": {
     "theme": {
       "font-sans": "Inter, sans-serif"
@@ -43,7 +43,7 @@ example-style.json
 
 ### Custom style from scratch
 
-The following registry item is a custom style that _doesn't_ extend shadcn-svelte. See the `extends: none` field.
+The following registry item is a custom style that *doesn't* extend shadcn-svelte. See the `extends: none` field.
 
 It can be used to create a new style from scratch i.e. custom components, css vars, dependencies, etc.
 
@@ -177,7 +177,7 @@ login-01.json
       "content": "...",
       "type": "registry:component"
     }
-  ]
+ ]
 }
 ```
 
@@ -202,7 +202,7 @@ example-style.json
     "https://example.com/r/button.json",
     "https://example.com/r/input.json",
     "https://example.com/r/label.json"
-  ]
+ ]
 }
 ```
 

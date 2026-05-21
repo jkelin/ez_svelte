@@ -9,7 +9,7 @@ We do not ship any typography styles by default. This page is an example of how 
   <h1 class="scroll-m-20 text-4xl font-extrabold tracking-tight text-balance">
     Taxing Laughter: The Joke Tax Chronicles
   </h1>
-  <p class="text-xl leading-7 text-muted-foreground [&:not(:first-child)]:mt-6">
+  <p class="text-muted-foreground text-xl leading-7 [&:not(:first-child)]:mt-6">
     Once upon a time, in a far-off land, there was a very lazy king who spent
     all day lounging on his throne. One day, his advisors came to him with a
     problem: the kingdom was running out of money.
@@ -21,7 +21,7 @@ We do not ship any typography styles by default. This page is an example of how 
   </h2>
   <p class="leading-7 [&:not(:first-child)]:mt-6">
     The king thought long and hard, and finally came up with
-    <a href="##" class="font-medium text-primary underline underline-offset-4">
+    <a href="##" class="text-primary font-medium underline underline-offset-4">
       a brilliant plan
     </a>
     : he would tax the jokes in the kingdom.
@@ -71,7 +71,7 @@ We do not ship any typography styles by default. This page is an example of how 
   <div class="my-6 w-full overflow-y-auto">
     <table class="w-full">
       <thead>
-        <tr class="m-0 border-t p-0 even:bg-muted">
+        <tr class="even:bg-muted m-0 border-t p-0">
           <th
             class="border px-4 py-2 text-start font-bold [&[align=center]]:text-center [&[align=right]]:text-end"
           >
@@ -85,7 +85,7 @@ We do not ship any typography styles by default. This page is an example of how 
         </tr>
       </thead>
       <tbody>
-        <tr class="m-0 border-t p-0 even:bg-muted">
+        <tr class="even:bg-muted m-0 border-t p-0">
           <td
             class="border px-4 py-2 text-start [&[align=center]]:text-center [&[align=right]]:text-end"
           >
@@ -97,7 +97,7 @@ We do not ship any typography styles by default. This page is an example of how 
             Overflowing
           </td>
         </tr>
-        <tr class="m-0 border-t p-0 even:bg-muted">
+        <tr class="even:bg-muted m-0 border-t p-0">
           <td
             class="border px-4 py-2 text-start [&[align=center]]:text-center [&[align=right]]:text-end"
           >
@@ -109,7 +109,7 @@ We do not ship any typography styles by default. This page is an example of how 
             Satisfied
           </td>
         </tr>
-        <tr class="m-0 border-t p-0 even:bg-muted">
+        <tr class="even:bg-muted m-0 border-t p-0">
           <td
             class="border px-4 py-2 text-start [&[align=center]]:text-center [&[align=right]]:text-end"
           >
@@ -192,7 +192,7 @@ We do not ship any typography styles by default. This page is an example of how 
 <div class="my-6 w-full overflow-y-auto">
   <table class="w-full">
     <thead>
-      <tr class="m-0 border-t p-0 even:bg-muted">
+      <tr class="even:bg-muted m-0 border-t p-0">
         <th
           class="border px-4 py-2 text-start font-bold [&[align=center]]:text-center [&[align=right]]:text-end"
         >
@@ -206,7 +206,7 @@ We do not ship any typography styles by default. This page is an example of how 
       </tr>
     </thead>
     <tbody>
-      <tr class="m-0 border-t p-0 even:bg-muted">
+      <tr class="even:bg-muted m-0 border-t p-0">
         <td
           class="border px-4 py-2 text-start [&[align=center]]:text-center [&[align=right]]:text-end"
         >
@@ -218,7 +218,7 @@ We do not ship any typography styles by default. This page is an example of how 
           Overflowing
         </td>
       </tr>
-      <tr class="m-0 border-t p-0 even:bg-muted">
+      <tr class="even:bg-muted m-0 border-t p-0">
         <td
           class="border px-4 py-2 text-start [&[align=center]]:text-center [&[align=right]]:text-end"
         >
@@ -230,7 +230,7 @@ We do not ship any typography styles by default. This page is an example of how 
           Satisfied
         </td>
       </tr>
-      <tr class="m-0 border-t p-0 even:bg-muted">
+      <tr class="even:bg-muted m-0 border-t p-0">
         <td
           class="border px-4 py-2 text-start [&[align=center]]:text-center [&[align=right]]:text-end"
         >
@@ -261,7 +261,7 @@ We do not ship any typography styles by default. This page is an example of how 
 
 ```svelte
 <code
-  class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold"
+  class="bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold"
 >
   @lucide/svelte
 </code>
@@ -270,7 +270,7 @@ We do not ship any typography styles by default. This page is an example of how 
 ## Lead
 
 ```svelte
-<p class="text-xl text-muted-foreground">
+<p class="text-muted-foreground text-xl">
   A modal dialog that interrupts the user with important content and expects a
   response.
 </p>
@@ -291,5 +291,5 @@ We do not ship any typography styles by default. This page is an example of how 
 ## Muted
 
 ```svelte
-<p class="text-sm text-muted-foreground">Enter your email address.</p>
+<p class="text-muted-foreground text-sm">Enter your email address.</p>
 ```

@@ -10,7 +10,6 @@ Accessible one-time password component with copy paste functionality.
 <script lang="ts">
   import * as InputOTP from "$lib/components/ui/input-otp/index.js";
 </script>
-
 <InputOTP.Root maxlength={6}>
   {#snippet children({ cells })}
     <InputOTP.Group>
@@ -30,7 +29,7 @@ Accessible one-time password component with copy paste functionality.
 
 ## About
 
-Input OTP is built on top of Bits UI's [PinInput](https://bits-ui.com/docs/components/pin-input) which is inspired by [@guilherme_rodz](https://twitter.com/guilherme_rodz)'s Input OTP component.
+Input OTP is built on top of Bits UI's [PinInput](https://bits-ui.com/docs/components/pin-input) which is inspired by [@guilherme\_rodz](https://twitter.com/guilherme_rodz)'s Input OTP component.
 
 ## Installation
 
@@ -83,7 +82,6 @@ Use the `pattern` prop to define a custom pattern for the OTP input.
   import * as InputOTP from "$lib/components/ui/input-otp/index.js";
   import { REGEXP_ONLY_DIGITS_AND_CHARS } from "bits-ui";
 </script>
-
 <InputOTP.Root maxlength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS}>
   {#snippet children({ cells })}
     <InputOTP.Group>
@@ -100,11 +98,8 @@ Use the `pattern` prop to define a custom pattern for the OTP input.
   import * as InputOTP from "$lib/components/ui/input-otp/index.js";
   import { REGEXP_ONLY_DIGITS_AND_CHARS } from "bits-ui";
 </script>
-
-<InputOTP.Root
-  maxlength={6}
-  pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
-></InputOTP.Root>
+<InputOTP.Root maxlength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS}>
+</InputOTP.Root>
 ```
 
 ### Separator
@@ -115,7 +110,6 @@ You can use the `InputOTP.Separator` component to add a separator between the gr
 <script lang="ts">
   import * as InputOTP from "$lib/components/ui/input-otp/index.js";
 </script>
-
 <InputOTP.Root maxlength={6}>
   {#snippet children({ cells })}
     <InputOTP.Group>
@@ -143,7 +137,6 @@ You can use the `InputOTP.Separator` component to add a separator between the gr
 <script lang="ts">
   import * as InputOTP from "$lib/components/ui/input-otp/index.js";
 </script>
-
 <InputOTP.Root maxlength={4}>
   {#snippet children({ cells })}
     <InputOTP.Group>
@@ -168,7 +161,6 @@ You can use the `InputOTP.Separator` component to add a separator between the gr
   import * as InputOTP from "$lib/components/ui/input-otp/index.js";
   let value = $state("");
 </script>
-
 <div class="space-y-2">
   <InputOTP.Root maxlength={6} bind:value>
     {#snippet children({ cells })}
@@ -192,11 +184,10 @@ You can use the `InputOTP.Separator` component to add a separator between the gr
   import { z } from "zod/v4";
   const formSchema = z.object({
     pin: z.string().min(6, {
-      message: "Your one-time password must be at least 6 characters.",
-    }),
+      message: "Your one-time password must be at least 6 characters."
+    })
   });
 </script>
-
 <script lang="ts">
   import { defaults, superForm } from "sveltekit-superforms";
   import { zod4 } from "sveltekit-superforms/adapters";
@@ -212,11 +203,10 @@ You can use the `InputOTP.Separator` component to add a separator between the gr
       } else {
         toast.error("Please fix the errors in the form.");
       }
-    },
+    }
   });
   const { form: formData, enhance } = form;
 </script>
-
 <form method="POST" class="w-2/3 space-y-6" use:enhance>
   <Form.Field {form} name="pin">
     <Form.Control>
