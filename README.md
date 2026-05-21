@@ -1,14 +1,12 @@
 # create-ez_svelte
 
+A SvelteKit template with Bun, Tailwind and Shadcn just the way I like it. Optimized for agentic development.
+
 A [Bun `create` template](https://bun.com/docs/runtime/templating/create) that scaffolds a **SvelteKit + Svelte 5** app with the [Bun SvelteKit guide](https://bun.com/docs/guides/ecosystem/sveltekit), [`svelte-adapter-bun`](https://github.com/gornostay25/svelte-adapter-bun), Storybook, Svelte Check, ESLint, Prettier, and Husky pre-commit formatting.
 
-## What it does
+## Usage
 
-Running `bun create ez_svelte <folder>`:
-
-1. Copies [`ez_svelte_template`](ez_svelte_template) into the target folder
-2. Sets `package.json` `name` to the folder basename
-3. Prints next steps (`git init`, `bun install`, `bun run dev`)
+Run `bun create ez_svelte <folder>`:
 
 The generated app includes:
 
@@ -22,8 +20,6 @@ The generated app includes:
 - **ESLint** with [eslint-plugin-svelte](https://github.com/sveltejs/eslint-plugin-svelte)
 - **Prettier** with [prettier-plugin-svelte](https://github.com/sveltejs/prettier-plugin-svelte) and [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) (class sorting)
 - **Husky** + **lint-staged** — Prettier runs on staged files before each commit (commits are not blocked by ESLint)
-
-## Usage
 
 ### Create a new project
 
@@ -65,10 +61,10 @@ bun run index.ts my-app
 
 ## Development in this repo
 
-| Command | Description |
-|---------|-------------|
-| `bun test` | Unit and integration tests for the create CLI |
-| `just` | Full check: tests, scaffold `my-app`, then install/format/lint/test/build the generated SvelteKit and Storybook app |
+| Command    | Description                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------- |
+| `bun test` | Unit and integration tests for the create CLI                                                                       |
+| `just`     | Full check: tests, scaffold `my-app`, then install/format/lint/test/build the generated SvelteKit and Storybook app |
 
 The [`justfile`](justfile) default recipe runs `bun test`, then `bun create ez_svelte my-app`, then CI-style checks in `my-app`.
 
